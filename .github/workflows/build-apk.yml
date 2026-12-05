@@ -1,4 +1,4 @@
-name: 👑 Build APK - Ultra
+name: 👑 Build Signed APK - Ultra
 
 on:
   workflow_dispatch:
@@ -14,12 +14,12 @@ on:
         default: 'com.darkai.app'
         type: string
       app_color:
-        description: '🎨 لون خلفية التطبيق (مثال: #000000 للأسود)'
+        description: '🎨 لون خلفية التطبيق'
         required: true
         default: '#000000'
         type: string
       icon_file:
-        description: '🖼️ اسم ملف الأيقونة PNG (ضع الملف في مجلد المشروع)'
+        description: '🖼️ اسم ملف الأيقونة PNG'
         required: true
         default: 'icon.png'
         type: string
@@ -29,31 +29,44 @@ on:
         default: ''
         type: string
       splash_duration:
-        description: '⏱️ مدة شاشة البداية (بالمللي ثانية)'
+        description: '⏱️ مدة شاشة البداية (مللي ثانية)'
         required: false
         default: '2000'
         type: string
       version_name:
-        description: '📌 إصدار التطبيق (مثال: 1.0.0)'
+        description: '📌 إصدار التطبيق'
         required: false
         default: '1.0.0'
         type: string
+      version_code:
+        description: '🔢 رقم الإصدار (يجب أن يزيد مع كل تحديث)'
+        required: false
+        default: '1'
+        type: string
+      build_type:
+        description: '📦 نوع البناء: apk أو aab (aab مطلوب لـ Google Play)'
+        required: true
+        default: 'aab'
+        type: choice
+        options:
+          - apk
+          - aab
 
 permissions:
   contents: write
 
 jobs:
   build-apk:
-    name: 👑 بناء تطبيق ${{ github.event.inputs.app_name }}
+    name: 👑 بناء ${{ github.event.inputs.app_name }}
     runs-on: ubuntu-latest
-    
+
     steps:
-      - name: 📥 تحميل المشروع بالكامل
+      - name: 📥 تحميل المشروع
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: ☕ تثبيت Java
+      - name: ☕ تثبيت Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -70,87 +83,71 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
 
-      - name: 📁 سحب وتجهيز جميع ملفات الموقع
+      - name: 🔐 تجهيز مفتاح التوقيع (Keystore)
         run: |
-          echo "🔍 جاري سحب جميع ملفات المشروع..."
-          
-          # عرض جميع الملفات الموجودة في المشروع
-          echo "📋 جميع الملفات في المشروع:"
+          if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "❌ KEYSTORE_BASE64 غير مُعرَّف في Secrets!"
+            exit 1
+          fi
+          mkdir -p android
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/upload-keystore.jks
+          if [ ! -s android/upload-keystore.jks ]; then
+            echo "❌ فشل فك ترميز keystore"
+            exit 1
+          fi
+          echo "✅ keystore جاهز: $(du -h android/upload-keystore.jks | cut -f1)"
+
+      - name: 📁 تجهيز مجلد www
+        run: |
+          echo "🔍 سحب ملفات المشروع..."
           find . -type f -not -path './.git/*' -not -path './node_modules/*' | sort
-          
-          # إنشاء مجلد www
+
           rm -rf www
           mkdir -p www
-          
-          # تحديد مجلد المصدر
+
           SOURCE_DIR="${{ github.event.inputs.site_folder }}"
           if [ -z "$SOURCE_DIR" ]; then
             SOURCE_DIR="."
           fi
-          
-          echo ""
-          echo "📁 جاري نسخ الملفات من: $SOURCE_DIR"
-          
-          # نسخ جميع الملفات والمجلدات
+
+          echo "📁 المصدر: $SOURCE_DIR"
+
           if [ "$SOURCE_DIR" = "." ]; then
             shopt -s dotglob
             for item in "$SOURCE_DIR"/*; do
               basename=$(basename "$item")
-              if [ "$basename" != ".git" ] && [ "$basename" != ".github" ] && [ "$basename" != "node_modules" ] && [ "$basename" != "android" ] && [ "$basename" != "ios" ] && [ "$basename" != "www" ] && [ "$basename" != "package.json" ] && [ "$basename" != "package-lock.json" ] && [ "$basename" != "capacitor.config.json" ]; then
-                echo "  📄 نسخ: $basename"
+              if [ "$basename" != ".git" ] && [ "$basename" != ".github" ] && [ "$basename" != "node_modules" ] && [ "$basename" != "android" ] && [ "$basename" != "ios" ] && [ "$basename" != "www" ] && [ "$basename" != "package.json" ] && [ "$basename" != "package-lock.json" ] && [ "$basename" != "capacitor.config.json" ] && [ "$basename" != "upload-keystore.jks" ]; then
+                echo "  📄 $basename"
                 cp -r "$item" www/ 2>/dev/null || true
               fi
             done
           else
             if [ -d "$SOURCE_DIR" ]; then
-              echo "  ✅ المجلد $SOURCE_DIR موجود"
               cp -r "$SOURCE_DIR"/* www/ 2>/dev/null || true
               cp -r "$SOURCE_DIR"/.* www/ 2>/dev/null || true
             else
-              echo "  ❌ المجلد $SOURCE_DIR غير موجود!"
-              shopt -s dotglob
-              for item in ./*; do
-                basename=$(basename "$item")
-                if [ "$basename" != ".git" ] && [ "$basename" != ".github" ] && [ "$basename" != "node_modules" ] && [ "$basename" != "android" ] && [ "$basename" != "ios" ] && [ "$basename" != "www" ] && [ "$basename" != "package.json" ] && [ "$basename" != "package-lock.json" ] && [ "$basename" != "capacitor.config.json" ]; then
-                  echo "  📄 نسخ: $basename"
-                  cp -r "$item" www/ 2>/dev/null || true
-                fi
-              done
+              echo "❌ المجلد $SOURCE_DIR غير موجود!"
+              exit 1
             fi
           fi
-          
-          # حذف أي ملفات غير مرغوب فيها داخل www
+
           rm -rf www/.git www/.github www/node_modules www/.gitignore 2>/dev/null || true
           rm -rf www/package.json www/package-lock.json 2>/dev/null || true
           rm -rf www/android www/ios www/capacitor.config.json 2>/dev/null || true
           rm -rf www/icon.png www/icon.jpg www/icon.jpeg 2>/dev/null || true
-          
-          echo ""
-          echo "✅ تم نسخ جميع ملفات الموقع"
-          echo "📊 إحصائيات مجلد www:"
-          echo "  📁 عدد الملفات: $(find www -type f | wc -l)"
-          echo "  📂 عدد المجلدات: $(find www -type d | wc -l)"
-          echo "  💾 الحجم الإجمالي: $(du -sh www | cut -f1)"
-          
-          if [ -f "www/index.html" ]; then
-            echo ""
-            echo "✅ تم العثور على index.html"
-          else
-            echo ""
-            echo "⚠️ تحذير: لم يتم العثور على index.html!"
-          fi
+
+          echo "📊 www: $(find www -type f | wc -l) ملف | $(du -sh www | cut -f1)"
+          [ -f "www/index.html" ] && echo "✅ index.html موجود" || echo "⚠️ لا يوجد index.html"
 
       - name: 📄 إنشاء package.json
         run: |
           cat > package.json << EOF
           {
             "name": "${{ github.event.inputs.app_name }}",
-            "version": "1.0.0",
+            "version": "${{ github.event.inputs.version_name }}",
             "description": "تطبيق ${{ github.event.inputs.app_name }}",
             "main": "www/index.html",
-            "scripts": {
-              "build": "echo 'Build complete'"
-            },
+            "scripts": { "build": "echo done" },
             "dependencies": {
               "@capacitor/android": "^5.0.0",
               "@capacitor/core": "^5.0.0",
@@ -165,7 +162,7 @@ jobs:
           }
           EOF
 
-      - name: ⚙️ إعداد Capacitor - دعم التحميل الكامل
+      - name: ⚙️ إعداد Capacitor
         run: |
           cat > capacitor.config.json << EOF
           {
@@ -182,7 +179,7 @@ jobs:
             "android": {
               "allowMixedContent": true,
               "captureInput": true,
-              "webContentsDebuggingEnabled": true,
+              "webContentsDebuggingEnabled": false,
               "keyboardStyle": "DARK",
               "resizeOnFullScreen": true,
               "useLegacyBridge": false
@@ -199,11 +196,7 @@ jobs:
                 "splashFullScreen": true,
                 "splashImmersive": true
               },
-              "Keyboard": {
-                "resize": "body",
-                "style": "DARK",
-                "resizeOnFullScreen": true
-              },
+              "Keyboard": { "resize": "body", "style": "DARK", "resizeOnFullScreen": true },
               "StatusBar": {
                 "style": "LIGHT",
                 "backgroundColor": "${{ github.event.inputs.app_color }}",
@@ -219,90 +212,50 @@ jobs:
       - name: 🤖 إنشاء مشروع Android
         run: npx cap add android
 
-      - name: 🎨 إنشاء الأيقونات بجميع المقاسات
+      - name: 🎨 إنشاء الأيقونات
         run: |
           ICON_FILE="${{ github.event.inputs.icon_file }}"
-          
           if [ ! -f "$ICON_FILE" ]; then
-            echo "❌ خطأ: ملف الأيقونة $ICON_FILE غير موجود!"
-            echo "📁 البحث عن ملفات PNG في المشروع:"
+            echo "❌ الأيقونة $ICON_FILE غير موجودة!"
             find . -name "*.png" -not -path './node_modules/*' -not -path './.git/*'
             exit 1
           fi
-          
-          echo "✅ تم العثور على ملف الأيقونة: $ICON_FILE"
-          echo "📏 حجم الصورة الأصلي: $(identify -format '%wx%h' $ICON_FILE)"
-          echo ""
-          
-          # حذف الأيقونات القديمة
+          echo "✅ الأيقونة: $ICON_FILE ($(identify -format '%wx%h' $ICON_FILE))"
+
           rm -rf android/app/src/main/res/mipmap-*
           rm -rf android/app/src/main/res/drawable/ic_launcher_*
-          rm -rf android/app/src/main/res/drawable-*
-          
-          # إنشاء جميع مجلدات المقاسات
-          mkdir -p android/app/src/main/res/mipmap-ldpi
-          mkdir -p android/app/src/main/res/mipmap-mdpi
-          mkdir -p android/app/src/main/res/mipmap-hdpi
-          mkdir -p android/app/src/main/res/mipmap-xhdpi
-          mkdir -p android/app/src/main/res/mipmap-xxhdpi
-          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
-          mkdir -p android/app/src/main/res/mipmap-anydpi-v26
-          mkdir -p android/app/src/main/res/drawable
-          
-          echo "🎨 جاري إنشاء الأيقونات بجميع المقاسات..."
-          echo ""
-          
-          echo "📱 أيقونات mipmap (للتطبيق):"
-          convert $ICON_FILE -resize 36x36   android/app/src/main/res/mipmap-ldpi/ic_launcher.png   && echo "  ✅ ldpi:    36x36"
-          convert $ICON_FILE -resize 48x48   android/app/src/main/res/mipmap-mdpi/ic_launcher.png   && echo "  ✅ mdpi:    48x48"
-          convert $ICON_FILE -resize 72x72   android/app/src/main/res/mipmap-hdpi/ic_launcher.png   && echo "  ✅ hdpi:    72x72"
-          convert $ICON_FILE -resize 96x96   android/app/src/main/res/mipmap-xhdpi/ic_launcher.png  && echo "  ✅ xhdpi:   96x96"
-          convert $ICON_FILE -resize 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png && echo "  ✅ xxhdpi: 144x144"
-          convert $ICON_FILE -resize 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png && echo "  ✅ xxxhdpi:192x192"
-          
-          echo ""
-          echo "🎯 الأيقونات الإضافية:"
-          cp $ICON_FILE android/app/src/main/res/drawable/ic_launcher_foreground.png && echo "  ✅ Foreground"
-          
-          echo ""
-          echo "✅ تم إنشاء جميع الأيقونات بنجاح!"
+
+          mkdir -p android/app/src/main/res/{mipmap-ldpi,mipmap-mdpi,mipmap-hdpi,mipmap-xhdpi,mipmap-xxhdpi,mipmap-xxxhdpi,mipmap-anydpi-v26,drawable}
+
+          convert $ICON_FILE -resize 36x36   android/app/src/main/res/mipmap-ldpi/ic_launcher.png
+          convert $ICON_FILE -resize 48x48   android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          convert $ICON_FILE -resize 72x72   android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          convert $ICON_FILE -resize 96x96   android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          convert $ICON_FILE -resize 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          convert $ICON_FILE -resize 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cp $ICON_FILE android/app/src/main/res/drawable/ic_launcher_foreground.png
+
+          echo "✅ تم إنشاء الأيقونات"
 
       - name: 🎨 إنشاء Splash Screen
         run: |
           ICON_FILE="${{ github.event.inputs.icon_file }}"
           APP_COLOR="${{ github.event.inputs.app_color }}"
-          
-          echo "🎨 جاري إنشاء Splash Screen..."
-          
-          mkdir -p android/app/src/main/res/drawable
-          mkdir -p android/app/src/main/res/values
-          
+          mkdir -p android/app/src/main/res/{drawable,values}
+
           convert $ICON_FILE -resize 250x250 -background "$APP_COLOR" -gravity center -extent 300x300 \
                   android/app/src/main/res/drawable/splash.png
-          
-          echo "  ✅ تم إنشاء splash.png"
-          
+
           cat > android/app/src/main/res/drawable/splash_background.xml << EOF
           <?xml version="1.0" encoding="utf-8"?>
           <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-              <item>
-                  <shape>
-                      <solid android:color="${APP_COLOR}" />
-                  </shape>
-              </item>
-              <item
-                  android:gravity="center"
-                  android:width="250dp"
-                  android:height="250dp">
-                  <bitmap
-                      android:src="@drawable/splash"
-                      android:gravity="center"
-                      android:filter="true" />
+              <item><shape><solid android:color="${APP_COLOR}" /></shape></item>
+              <item android:gravity="center" android:width="250dp" android:height="250dp">
+                  <bitmap android:src="@drawable/splash" android:gravity="center" android:filter="true" />
               </item>
           </layer-list>
           EOF
-          echo "  ✅ تم إنشاء splash_background.xml"
-          
+
           cat > android/app/src/main/res/values/styles.xml << EOF
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
@@ -315,7 +268,6 @@ jobs:
                   <item name="android:windowBackground">@color/windowBackground</item>
                   <item name="android:windowSoftInputMode">adjustResize</item>
               </style>
-              
               <style name="AppTheme.Splash" parent="AppTheme">
                   <item name="android:windowBackground">@drawable/splash_background</item>
                   <item name="android:statusBarColor">${APP_COLOR}</item>
@@ -326,8 +278,7 @@ jobs:
               </style>
           </resources>
           EOF
-          echo "  ✅ تم إنشاء styles.xml"
-          
+
           cat > android/app/src/main/res/values/colors.xml << EOF
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
@@ -335,8 +286,7 @@ jobs:
               <color name="primaryColor">${APP_COLOR}</color>
           </resources>
           EOF
-          echo "  ✅ تم إنشاء colors.xml"
-          
+
           cat > android/app/src/main/res/values/strings.xml << EOF
           <?xml version='1.0' encoding='utf-8'?>
           <resources>
@@ -345,12 +295,9 @@ jobs:
               <string name="package_name">${{ github.event.inputs.app_id }}</string>
           </resources>
           EOF
-          echo "  ✅ تم إنشاء strings.xml"
-          
-          echo ""
-          echo "✨ تم إنشاء Splash Screen بنجاح!"
+          echo "✅ Splash + Styles جاهزة"
 
-      - name: 🎨 إنشاء الأيقونة التكيفية (لأندرويد 8+)
+      - name: 🎨 الأيقونة التكيفية
         run: |
           cat > android/app/src/main/res/drawable/ic_launcher_background.xml << EOF
           <?xml version="1.0" encoding="utf-8"?>
@@ -358,7 +305,7 @@ jobs:
               <solid android:color="${{ github.event.inputs.app_color }}"/>
           </shape>
           EOF
-          
+
           cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -366,199 +313,161 @@ jobs:
               <foreground android:drawable="@drawable/ic_launcher_foreground"/>
           </adaptive-icon>
           EOF
-          
-          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml << 'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@drawable/ic_launcher_background"/>
-              <foreground android:drawable="@drawable/ic_launcher_foreground"/>
-          </adaptive-icon>
-          EOF
-          
-          echo "✅ تم إنشاء الأيقونة التكيفية"
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
-      - name: 🔧 إعداد ملف AndroidManifest.xml مع صلاحيات التحميل
+      - name: 🔧 تعديل AndroidManifest.xml
         run: |
-          MANIFEST_FILE="android/app/src/main/AndroidManifest.xml"
-          
-          if [ -f "$MANIFEST_FILE" ]; then
-            echo "📝 جاري تعديل AndroidManifest.xml..."
-            
-            cp $MANIFEST_FILE ${MANIFEST_FILE}.backup
-            
-            # إزالة الإعدادات القديمة
-            sed -i 's/android:networkSecurityConfig="[^"]*"//g' $MANIFEST_FILE
-            sed -i 's/android:usesCleartextTraffic="[^"]*"//g' $MANIFEST_FILE
-            sed -i 's/android:hardwareAccelerated="[^"]*"//g' $MANIFEST_FILE
-            sed -i 's/android:theme="[^"]*"//g' $MANIFEST_FILE
-            sed -i 's/android:windowSoftInputMode="[^"]*"//g' $MANIFEST_FILE
-            sed -i 's/android:requestLegacyExternalStorage="[^"]*"//g' $MANIFEST_FILE
-            
-            # تعديل application مع دعم التخزين والتحميل
-            sed -i 's|<application|<application android:usesCleartextTraffic="true" android:hardwareAccelerated="true" android:requestLegacyExternalStorage="true" android:theme="@style/AppTheme.Splash" android:windowSoftInputMode="adjustResize"|' $MANIFEST_FILE
-            
-            # إضافة جميع الأذونات المطلوبة للتحميل
-            if ! grep -q "INTERNET" $MANIFEST_FILE; then
-              sed -i 's|</manifest>|    <uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>\n    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>\n</manifest>|' $MANIFEST_FILE
-            fi
-            
-            echo "✅ تم تعديل AndroidManifest.xml مع صلاحيات التحميل الكاملة"
-            echo ""
-            echo "📋 الصلاحيات المضافة:"
-            echo "  ✅ INTERNET"
-            echo "  ✅ ACCESS_NETWORK_STATE"
-            echo "  ✅ WRITE_EXTERNAL_STORAGE"
-            echo "  ✅ READ_EXTERNAL_STORAGE"
-            echo "  ✅ DOWNLOAD_WITHOUT_NOTIFICATION"
-            echo "  ✅ requestLegacyExternalStorage"
-          else
-            echo "❌ ملف AndroidManifest.xml غير موجود!"
-            exit 1
+          M="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/android:networkSecurityConfig="[^"]*"//g; s/android:usesCleartextTraffic="[^"]*"//g; s/android:hardwareAccelerated="[^"]*"//g; s/android:theme="[^"]*"//g; s/android:windowSoftInputMode="[^"]*"//g; s/android:requestLegacyExternalStorage="[^"]*"//g' $M
+          sed -i 's|<application|<application android:usesCleartextTraffic="true" android:hardwareAccelerated="true" android:requestLegacyExternalStorage="true" android:theme="@style/AppTheme.Splash" android:windowSoftInputMode="adjustResize"|' $M
+          if ! grep -q "INTERNET" $M; then
+            sed -i 's|</manifest>|    <uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>\n    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>\n</manifest>|' $M
           fi
+          echo "✅ AndroidManifest معدَّل"
 
-      - name: ⌨️ إضافة دعم الكيبورد والتحميل في MainActivity
+      - name: ⌨️ تعديل MainActivity
         run: |
-          MAIN_ACTIVITY="android/app/src/main/java/$(echo ${{ github.event.inputs.app_id }} | tr '.' '/')/MainActivity.java"
-          
-          if [ ! -f "$MAIN_ACTIVITY" ]; then
-            MAIN_ACTIVITY=$(find android/app/src/main/java -name "MainActivity.java" -type f | head -1)
-          fi
-          
+          MAIN_ACTIVITY=$(find android/app/src/main/java -name "MainActivity.java" -type f | head -1)
           if [ -f "$MAIN_ACTIVITY" ]; then
-            echo "📝 جاري تعديل $MAIN_ACTIVITY..."
-            
-            # إضافة imports
-            if ! grep -q "import android.view.WindowManager;" $MAIN_ACTIVITY; then
-              sed -i '/^package/a import android.view.WindowManager;' $MAIN_ACTIVITY
-            fi
-            
-            if ! grep -q "import android.os.Build;" $MAIN_ACTIVITY; then
-              sed -i '/^package/a import android.os.Build;' $MAIN_ACTIVITY
-            fi
-            
-            if ! grep -q "import androidx.core.view.WindowCompat;" $MAIN_ACTIVITY; then
-              sed -i '/^package/a import androidx.core.view.WindowCompat;' $MAIN_ACTIVITY
-            fi
-            
-            if ! grep -q "import android.webkit.WebSettings;" $MAIN_ACTIVITY; then
-              sed -i '/^package/a import android.webkit.WebSettings;' $MAIN_ACTIVITY
-            fi
-            
-            if ! grep -q "import android.webkit.WebView;" $MAIN_ACTIVITY; then
-              sed -i '/^package/a import android.webkit.WebView;' $MAIN_ACTIVITY
-            fi
-            
-            # إضافة إعدادات WebView للتحميل
-            if ! grep -q "getWindow().setSoftInputMode" $MAIN_ACTIVITY; then
-              sed -i '/super.onCreate/a \        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {\n            WindowCompat.setDecorFitsSystemWindows(getWindow(), false);\n        }' $MAIN_ACTIVITY
-            fi
-            
-            echo "✅ تم تعديل MainActivity.java"
-          else
-            echo "⚠️ لم يتم العثور على MainActivity.java"
+            grep -q "import android.view.WindowManager;" $MAIN_ACTIVITY || sed -i '/^package/a import android.view.WindowManager;' $MAIN_ACTIVITY
+            grep -q "import android.os.Build;" $MAIN_ACTIVITY || sed -i '/^package/a import android.os.Build;' $MAIN_ACTIVITY
+            grep -q "import androidx.core.view.WindowCompat;" $MAIN_ACTIVITY || sed -i '/^package/a import androidx.core.view.WindowCompat;' $MAIN_ACTIVITY
+            grep -q "getWindow().setSoftInputMode" $MAIN_ACTIVITY || sed -i '/super.onCreate/a \        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {\n            WindowCompat.setDecorFitsSystemWindows(getWindow(), false);\n        }' $MAIN_ACTIVITY
+            echo "✅ MainActivity معدَّل"
           fi
 
-      - name: 🔄 مزامنة المشروع
+      - name: 🔄 مزامنة Capacitor
+        run: npx cap sync android
+
+      - name: 🔢 تحديث versionCode و versionName
         run: |
-          echo "🔄 جاري مزامنة الملفات..."
-          npx cap sync android
-          
-          echo ""
-          echo "🔍 التحقق من الملفات:"
-          [ -f "android/app/src/main/res/drawable/splash.png" ] && echo "  ✅ splash.png"
-          [ -f "android/app/src/main/res/drawable/splash_background.xml" ] && echo "  ✅ splash_background.xml"
-          
-          if [ -d "android/app/src/main/assets" ]; then
-            echo "  💾 assets: $(find android/app/src/main/assets -type f | wc -l) ملفات"
-          fi
+          G="android/app/build.gradle"
+          VC="${{ github.event.inputs.version_code }}"
+          VN="${{ github.event.inputs.version_name }}"
+          sed -i "s/versionCode .*/versionCode $VC/" $G
+          sed -i "s/versionName \".*\"/versionName \"$VN\"/" $G
+          echo "✅ versionCode=$VC | versionName=$VN"
 
-      - name: 🔨 بناء تطبيق APK
+      - name: 🔐 حقن إعدادات التوقيع في build.gradle
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/android/upload-keystore.jks
+        run: |
+          python3 - <<'PY'
+          import re
+          path = "android/app/build.gradle"
+          src = open(path).read()
+
+          signing = '''
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("KEYSTORE_PATH"))
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+          '''
+
+          if "signingConfigs" not in src:
+              src = re.sub(r'android\s*\{', 'android {\n' + signing, src, count=1)
+
+          if "buildTypes" in src:
+              if re.search(r'buildTypes\s*\{[^}]*release\s*\{', src):
+                  src = re.sub(r'release\s*\{', 'release {\n                signingConfig signingConfigs.release', src, count=1)
+              else:
+                  src = re.sub(r'buildTypes\s*\{', 'buildTypes {\n            release {\n                signingConfig signingConfigs.release\n                minifyEnabled false\n            }', src, count=1)
+          else:
+              src = re.sub(r'android\s*\{', 'android {\n    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n            minifyEnabled false\n        }\n    }\n', src, count=1)
+
+          open(path, "w").write(src)
+          print("✅ حقن التوقيع في build.gradle")
+          PY
+
+      - name: 🔨 بناء الملف الموقّع
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/android/upload-keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
 
-      - name: 📊 معلومات الملف الناتج
-        run: |
-          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
-          if [ -f "$APK_PATH" ]; then
-            echo "✅ تم بناء APK بنجاح"
-            echo "📱 حجم الملف: $(du -h $APK_PATH | cut -f1)"
-            echo "📋 اسم التطبيق: ${{ github.event.inputs.app_name }}"
-            echo "⬛ لون الخلفية: ${{ github.event.inputs.app_color }}"
-            echo ""
-            echo "✨ المميزات:"
-            echo "  🖼️ صورة واحدة فقط عند الفتح"
-            echo "  📥 دعم تحميل الصور داخل التطبيق"
-            echo "  🚫 بدون Spinner أو تحميل"
-            echo "  ⚡ فتح سريع ومباشر"
-            echo "  ⌨️ دعم الكيبورد"
+          BUILD_TYPE="${{ github.event.inputs.build_type }}"
+          if [ "$BUILD_TYPE" = "aab" ]; then
+            echo "📦 بناء AAB (Google Play)"
+            ./gradlew bundleRelease
+            OUT="app/build/outputs/bundle/release/app-release.aab"
           else
-            echo "❌ فشل بناء APK"
+            echo "📦 بناء APK"
+            ./gradlew assembleRelease
+            OUT="app/build/outputs/apk/release/app-release.apk"
+            if [ ! -f "$OUT" ]; then
+              UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
+              if [ -f "$UNSIGNED" ]; then
+                BT=$(find $ANDROID_HOME/build-tools -maxdepth 1 -type d | sort -V | tail -1)
+                $BT/apksigner sign \
+                  --ks "$KEYSTORE_PATH" \
+                  --ks-pass "pass:$KEYSTORE_PASSWORD" \
+                  --ks-key-alias "$KEY_ALIAS" \
+                  --key-pass "pass:$KEY_PASSWORD" \
+                  --out app/build/outputs/apk/release/app-release-signed.apk \
+                  "$UNSIGNED"
+                OUT="app/build/outputs/apk/release/app-release-signed.apk"
+              fi
+            fi
+          fi
+
+          if [ ! -f "$OUT" ]; then
+            echo "❌ لم يتم إنتاج الملف"
             exit 1
           fi
 
-      - name: 📤 رفع ملف APK إلى Artifacts (نسخة احتياطية)
+          echo "✅ الملف: $OUT ($(du -h $OUT | cut -f1))"
+
+          if [ "$BUILD_TYPE" = "apk" ]; then
+            BT=$(find $ANDROID_HOME/build-tools -maxdepth 1 -type d | sort -V | tail -1)
+            echo "🔍 التحقق من التوقيع:"
+            $BT/apksigner verify --verbose --print-certs "$OUT"
+          else
+            echo "🔍 التحقق من AAB:"
+            BT=$(find $ANDROID_HOME/build-tools -maxdepth 1 -type d | sort -V | tail -1)
+            $BT/jarsigner -verify -verbose -certs "$OUT" | head -20 || true
+          fi
+
+      - name: 📤 رفع Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.inputs.app_name }}-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ github.event.inputs.app_name }}-${{ github.event.inputs.build_type }}-signed
+          path: |
+            android/app/build/outputs/**/*.apk
+            android/app/build/outputs/**/*.aab
           retention-days: 90
 
-      - name: 🚀 إنشاء Release ورفع APK
-        id: create_release
+      - name: 🚀 إنشاء Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.event.inputs.version_name }}-${{ github.run_number }}
           name: "👑 ${{ github.event.inputs.app_name }} v${{ github.event.inputs.version_name }} (Build #${{ github.run_number }})"
           body: |
             ## 👑 ${{ github.event.inputs.app_name }}
-            
-            ### 📋 معلومات التطبيق
+
+            ### 📋 معلومات
             - **الإصدار**: ${{ github.event.inputs.version_name }}
+            - **versionCode**: ${{ github.event.inputs.version_code }}
             - **Build**: #${{ github.run_number }}
-            - **التاريخ**: $(date +%Y-%m-%d)
-            
-            ### ✨ المميزات
-            - 🖼️ صورة واحدة فقط عند الفتح (بدون Spinner)
-            - ⚡ فتح سريع ومباشر
-            - 📥 دعم تحميل الصور داخل التطبيق
-            - ⌨️ دعم الكيبورد بشكل كامل
-            - 🌐 يدعم جميع محتويات الويب
-            - 💾 صلاحيات تخزين كاملة
-            
-            ### 📥 التحميل
-            يمكنك تحميل ملف APK من الأسفل 👇
-            
-            ---
-            *Built with ❤️ using GitHub Actions*
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+            - **النوع**: `${{ github.event.inputs.build_type }}`
+            - **التوقيع**: ✅ Release (موقّع بمفتاحك الخاص)
+
+            ### 📥 التحميل من الأسفل
+          files: |
+            android/app/build/outputs/**/*.apk
+            android/app/build/outputs/**/*.aab
           draft: false
           prerelease: false
-          generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 🎉 اكتمال البناء
-        run: |
-          echo "╔════════════════════════════════════════════╗"
-          echo "║  👑  تم بناء التطبيق بنجاح!              ║"
-          echo "║  🖼️  تصميم فاخر                          ║"
-          echo "║  📥  دعم تحميل الصور                     ║"
-          echo "║  🚀  تم الرفع إلى Releases              ║"
-          echo "╚════════════════════════════════════════════╝"
-          echo ""
-          echo "📱 اسم التطبيق: ${{ github.event.inputs.app_name }}"
-          echo "📌 الإصدار: ${{ github.event.inputs.version_name }}"
-          echo "⬛ لون الخلفية: ${{ github.event.inputs.app_color }}"
-          echo ""
-          echo "✨ طريقة عمل التطبيق:"
-          echo "  1️⃣ تفتح التطبيق"
-          echo "  2️⃣ تظهر الأيقونة في المنتصف"
-          echo "  3️⃣ يفتح التطبيق مباشرة"
-          echo "  4️⃣ تولد الصورة وتضغط تحميل"
-          echo "  5️⃣ يتم حفظ الصورة بنجاح ✅"
-          echo ""
-          echo "📥 يمكنك تحميل الـ APK من:"
-          echo "  🚀 Releases (رابط مباشر)"
-          echo "  📦 Artifacts (نسخة احتياطية)"
+      - name: 🧹 تنظيف مفتاح التوقيع
+        if: always()
+        run: rm -f android/upload-keystore.jks
