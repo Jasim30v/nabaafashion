@@ -1,430 +1,442 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-🌟 NABAAFASHION - Luxury Perfume & Gulf Clothing Store Generator
-Ultra Premium Gold Glass Morphism Design
-Cloudinary Integration + Admin Panel + GitHub Actions Ready
+🌟 NABAAFASHION v2.0 - ULTRA LUXURY EDITION
+Cinematic Design + Premium Animations + 3D Effects
 """
 
 import os
-import json
-import base64
 
 # ============================================================
-# ⚙️ الإعدادات الأساسية - قابلة للتعديل
+# ⚙️ الإعدادات
 # ============================================================
 SITE_NAME = "NABAAFASHION"
-ADMIN_PIN = "nabaafashion"  # رمز الدخول للوحة التحكم
-ADMIN_EMAIL = "nabaafasion98@gmail.com"
+ADMIN_PIN = "nabaafashion"
 CONTACT_EMAIL = "nabaafasion98@gmail.com"
 CONTACT_PHONE = "+9710509307702"
-
-# ☁️ Cloudinary Settings
 CLOUDINARY_CLOUD_NAME = "dnmpmysk6"
-CLOUDINARY_API_KEY = "gjm22x_m"  # ربع السحابي المرتبط
-CLOUDINARY_UPLOAD_PRESET = "nabaafashion_preset"  # Unsigned preset
+CLOUDINARY_API_KEY = "gjm22x_m"
+CLOUDINARY_UPLOAD_PRESET = "nabaafashion_preset"
 CLOUDINARY_FOLDER = "nabaafashion"
 
-# 🎨 الألوان الذهبية الفخمة
 GOLD_PRIMARY = "#D4AF37"
 GOLD_LIGHT = "#F4E4C1"
 GOLD_DARK = "#B8960C"
 GOLD_DEEP = "#8B6914"
 
 
-# ============================================================
-# 📁 إنشاء هيكل المجلدات
-# ============================================================
 def create_directory_structure():
-    """إنشاء هيكل المجلدات المطلوب"""
-    directories = ['css', 'js', 'images', 'assets', '.github/workflows']
-    for directory in directories:
-        os.makedirs(directory, exist_ok=True)
-        print(f"✅ تم إنشاء مجلد: {directory}")
+    for d in ['css', 'js', 'images', 'assets']:
+        os.makedirs(d, exist_ok=True)
+        print(f"✅ {d}/")
 
 
 # ============================================================
-# 🌐 إنشاء index.html
+# 🌐 index.html - Ultra Luxury Edition
 # ============================================================
 def create_index_html():
-    """إنشاء ملف index.html الرئيسي"""
     html = f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{SITE_NAME} | عطور وملابس خليجية فاخرة</title>
-    <meta name="description" content="{SITE_NAME} - متجر العطور والملابس الخليجية الفاخرة بأسعار بالدرهم الإماراتي">
+    <title>{SITE_NAME} | Luxury Perfumes & Gulf Fashion</title>
+    <meta name="description" content="Luxury perfumes and Gulf clothing - AED prices">
     <meta name="theme-color" content="{GOLD_PRIMARY}">
-    <link rel="stylesheet" href="css/glass-morphism.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/bubbles.css">
-    <link rel="stylesheet" href="css/admin.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/luxury.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-    <!-- Animated Bubbles Background -->
-    <div class="bubbles-container">
-        <div class="bubble bubble-1"></div>
-        <div class="bubble bubble-2"></div>
-        <div class="bubble bubble-3"></div>
-        <div class="bubble bubble-4"></div>
-        <div class="bubble bubble-5"></div>
-        <div class="bubble bubble-6"></div>
-        <div class="bubble bubble-7"></div>
-        <div class="bubble bubble-8"></div>
-        <div class="bubble bubble-9"></div>
-        <div class="bubble bubble-10"></div>
+
+    <!-- ═══════════ LOADING SCREEN ═══════════ -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fas fa-gem"></i>
+            </div>
+            <div class="loader-text">{SITE_NAME}</div>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        </div>
     </div>
 
-    <!-- Floating Gold Particles -->
-    <div class="particles" id="particles"></div>
+    <!-- ═══════════ CUSTOM CURSOR ═══════════ -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
 
-    <!-- Glass Navigation Bar -->
-    <nav class="glass-nav">
-        <div class="nav-container">
-            <div class="logo-section">
-                <div class="logo-icon">
+    <!-- ═══════════ BACKGROUND LAYERS ═══════════ -->
+    <div class="bg-layer">
+        <div class="bg-aurora"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-particles" id="bgParticles"></div>
+    </div>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav class="lux-nav" id="luxNav">
+        <div class="nav-inner">
+            <a href="#home" class="brand">
+                <div class="brand-mark">
                     <i class="fas fa-gem"></i>
                 </div>
-                <span class="logo-text">{SITE_NAME}</span>
-            </div>
-            <div class="nav-links">
-                <a href="#home" class="nav-link active">الرئيسية</a>
-                <a href="#products" class="nav-link">المنتجات</a>
-                <a href="#about" class="nav-link">من نحن</a>
-                <a href="#contact" class="nav-link">اتصل بنا</a>
-                <div class="cart-icon-wrapper" onclick="toggleCart()">
-                    <div class="cart-icon">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span class="cart-badge" id="cartCount">0</span>
-                    </div>
+                <div class="brand-text">
+                    <span class="brand-main">{SITE_NAME}</span>
+                    <span class="brand-sub">LUXURY HOUSE</span>
                 </div>
+            </a>
+            <div class="nav-menu">
+                <a href="#home" class="nav-item active" data-link>الرئيسية</a>
+                <a href="#collection" class="nav-item" data-link>المجموعة</a>
+                <a href="#story" class="nav-item" data-link>قصتنا</a>
+                <a href="#contact" class="nav-item" data-link>تواصل</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn search-trigger" onclick="openSearch()" aria-label="بحث">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn cart-trigger" onclick="toggleCart()" aria-label="السلة">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMobileMenu()">الرئيسية</a>
+        <a href="#collection" onclick="closeMobileMenu()">المجموعة</a>
+        <a href="#story" onclick="closeMobileMenu()">قصتنا</a>
+        <a href="#contact" onclick="closeMobileMenu()">تواصل</a>
+    </div>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section id="home" class="hero">
+        <div class="hero-bg-glow"></div>
         <div class="hero-content">
-            <div class="glass-card hero-card">
-                <span class="premium-badge">✨ مجموعة حصرية 2026</span>
-                <h1 class="hero-title">
-                    عطور وملابس<br>
-                    <span class="gold-text">خليجية فاخرة</span>
-                </h1>
-                <p class="hero-description">
-                    اكتشف تشكيلتنا المميزة من العطور الفاخرة والملابس الخليجية الأصيلة بأسعار بالدرهم الإماراتي
-                </p>
-                <div class="hero-actions">
-                    <button class="glass-btn primary-btn" onclick="scrollToSection('products')">
-                        <i class="fas fa-shopping-bag"></i>
-                        تسوق الآن
-                    </button>
-                    <button class="glass-btn secondary-btn" onclick="scrollToSection('about')">
-                        <i class="fas fa-info-circle"></i>
-                        اكتشف المزيد
-                    </button>
+            <div class="hero-badge reveal">
+                <span class="badge-line"></span>
+                <span>المجموعة الحصرية 2026</span>
+                <span class="badge-line"></span>
+            </div>
+            <h1 class="hero-title reveal">
+                <span class="title-line">فن العطور</span>
+                <span class="title-line gold-shine">& الأناقة الخليجية</span>
+            </h1>
+            <p class="hero-subtitle reveal">
+                حيث تلتقي الحرفية الفاخرة بالتراث العربي الأصيل —<br>
+                مجموعة مختارة من أرقى العطور والملابس الخليجية
+            </p>
+            <div class="hero-cta reveal">
+                <a href="#collection" class="btn-lux btn-primary" data-link>
+                    <span>اكتشف المجموعة</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <a href="#story" class="btn-lux btn-ghost" data-link>
+                    <span>قصتنا</span>
+                </a>
+            </div>
+            <div class="hero-stats reveal">
+                <div class="stat">
+                    <span class="stat-num" data-count="1000">0</span>
+                    <span class="stat-lbl">+ عميل</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-count="500">0</span>
+                    <span class="stat-lbl">+ منتج</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-count="7">0</span>
+                    <span class="stat-lbl">إمارات</span>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features-section">
-        <div class="features-grid">
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-rocket"></i></div>
-                <h3>توصيل سريع</h3>
-                <p>توصيل خلال 24 ساعة داخل الإمارات</p>
-            </div>
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-shield-check"></i></div>
-                <h3>منتجات أصلية</h3>
-                <p>ضمان الجودة والأصالة 100%</p>
-            </div>
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-gift"></i></div>
-                <h3>تغليف فاخر</h3>
-                <p>تغليف هدايا خليجي مميز وأنيق</p>
-            </div>
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-headset"></i></div>
-                <h3>دعم متواصل</h3>
-                <p>خدمة عملاء على مدار الساعة</p>
-            </div>
+        <div class="scroll-indicator">
+            <span>مرر للأسفل</span>
+            <div class="scroll-line"></div>
         </div>
     </section>
 
-    <!-- Products Section -->
-    <section id="products" class="products-section">
-        <div class="section-header">
-            <span class="section-badge">منتجاتنا</span>
-            <h2 class="section-title">مجموعتنا <span class="gold-text">الفاخرة</span></h2>
-            <p class="section-description">اكتشف تشكيلتنا من أفخم العطور والملابس الخليجية</p>
+    <!-- ═══════════ MARQUEE ═══════════ -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>✦ عود كمبودي فاخر</span>
+            <span>✦ مسك أبيض نقي</span>
+            <span>✦ بشوت ملكية</span>
+            <span>✦ عبّايات مطرزة يدوياً</span>
+            <span>✦ ورد طائفي</span>
+            <span>✦ كندورة إماراتية</span>
+            <span>✦ عنبر أصيل</span>
+            <span>✦ عود كمبودي فاخر</span>
+            <span>✦ مسك أبيض نقي</span>
+            <span>✦ بشوت ملكية</span>
+            <span>✦ عبّايات مطرزة يدوياً</span>
+            <span>✦ ورد طائفي</span>
+        </div>
+    </div>
+
+    <!-- ═══════════ COLLECTION ═══════════ -->
+    <section id="collection" class="collection">
+        <div class="section-head reveal">
+            <span class="eyebrow">المجموعة</span>
+            <h2 class="section-title">قطع <em class="gold-shine">مختارة بعناية</em></h2>
+            <p class="section-desc">كل قطعة تحكي قصة فخامة وذوق رفيع</p>
         </div>
 
-        <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterProducts('all', event)">
-                <i class="fas fa-th-large"></i> الكل
-            </button>
-            <button class="filter-btn" onclick="filterProducts('oud', event)">
-                <i class="fas fa-tree"></i> عود
-            </button>
-            <button class="filter-btn" onclick="filterProducts('musk', event)">
-                <i class="fas fa-feather"></i> مسك
-            </button>
-            <button class="filter-btn" onclick="filterProducts('floral', event)">
-                <i class="fas fa-leaf"></i> زهري
-            </button>
-            <button class="filter-btn" onclick="filterProducts('oriental', event)">
-                <i class="fas fa-moon"></i> شرقي
-            </button>
-            <button class="filter-btn" onclick="filterProducts('clothing', event)">
-                <i class="fas fa-tshirt"></i> ملابس
-            </button>
+        <div class="filter-tabs reveal">
+            <button class="tab active" data-filter="all">الكل</button>
+            <button class="tab" data-filter="oud">عود</button>
+            <button class="tab" data-filter="musk">مسك</button>
+            <button class="tab" data-filter="floral">زهري</button>
+            <button class="tab" data-filter="oriental">شرقي</button>
+            <button class="tab" data-filter="clothing">ملابس</button>
         </div>
 
-        <div class="products-grid" id="productsGrid"></div>
+        <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="about-content">
-            <div class="about-text">
-                <span class="section-badge">من نحن</span>
-                <h2>قصة <span class="gold-text">نبع الأناقة</span></h2>
-                <p>{SITE_NAME} هو متجرك الخليجي الأول للعطور والملابس الفاخرة. نقدم أرقى العطور المستوحاة من التراث العربي الأصيل، مع تشكيلة مميزة من الملابس الخليجية الأصيلة (الكندورة، الدشداشة، العبايات، والبشوت)، نمزج بين العراقة والحداثة لنقدم لكم تجربة فريدة.</p>
-                <div class="stats-grid">
-                    <div class="glass-card stat-card">
-                        <span class="stat-number">+1000</span>
-                        <span class="stat-label">عميل سعيد</span>
-                    </div>
-                    <div class="glass-card stat-card">
-                        <span class="stat-number">+500</span>
-                        <span class="stat-label">منتج حصري</span>
-                    </div>
-                    <div class="glass-card stat-card">
-                        <span class="stat-number">7</span>
-                        <span class="stat-label">إمارات</span>
-                    </div>
-                </div>
-            </div>
-            <div class="about-image">
-                <div class="glass-card image-frame">
-                    <div class="frame-content">
+    <!-- ═══════════ STORY ═══════════ -->
+    <section id="story" class="story">
+        <div class="story-grid">
+            <div class="story-visual reveal">
+                <div class="story-frame">
+                    <div class="story-ornament">
                         <i class="fas fa-gem"></i>
-                        <span>{SITE_NAME}</span>
+                    </div>
+                    <div class="story-label">
+                        <span>EST.</span>
+                        <span class="story-year">2026</span>
+                        <span>DUBAI</span>
+                    </div>
+                </div>
+            </div>
+            <div class="story-text reveal">
+                <span class="eyebrow">قصتنا</span>
+                <h2 class="section-title">حرفة <em class="gold-shine">تتوارثها الأجيال</em></h2>
+                <p class="story-p">
+                    في قلب دبي، حيث تلتقي التجارة العالمية بالتراث العربي، وُلدت <strong>{SITE_NAME}</strong> — 
+                    بيت فخامة يحتفي بالحرفية والذوق الرفيع.
+                </p>
+                <p class="story-p">
+                    نختار كل عطر من أرقى المزارع، وكل قطعة قماش من أنامل الحرفيين المهرة، 
+                    لنقدم لك تجربة ترتقي بكل تفصيل إلى مستوى الفن.
+                </p>
+                <div class="story-features">
+                    <div class="feature">
+                        <i class="fas fa-award"></i>
+                        <span>جودة مضمونة 100%</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck-fast"></i>
+                        <span>توصيل خلال 24 ساعة</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-gift"></i>
+                        <span>تغليف فاخر مجاني</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <span>خدمة عملاء VIP</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="section-header">
-            <span class="section-badge">اتصل بنا</span>
-            <h2 class="section-title">تواصل <span class="gold-text">معنا</span></h2>
+    <!-- ═══════════ CONTACT ═══════════ -->
+    <section id="contact" class="contact">
+        <div class="section-head reveal">
+            <span class="eyebrow">تواصل</span>
+            <h2 class="section-title">نحن هنا <em class="gold-shine">لخدمتك</em></h2>
         </div>
-        <form class="glass-card contact-form" id="contactForm">
-            <div class="form-row">
-                <div class="input-group">
-                    <i class="fas fa-user"></i>
+        <div class="contact-wrap reveal">
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <span class="info-label">البريد الإلكتروني</span>
+                        <a href="mailto:{CONTACT_EMAIL}" class="info-value">{CONTACT_EMAIL}</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <span class="info-label">الهاتف</span>
+                        <a href="tel:{CONTACT_PHONE}" class="info-value" dir="ltr">{CONTACT_PHONE}</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <span class="info-label">الموقع</span>
+                        <span class="info-value">دبي، الإمارات العربية المتحدة</span>
+                    </div>
+                </div>
+                <div class="social-row">
+                    <a href="https://wa.me/{CONTACT_PHONE.replace('+', '')}" target="_blank" class="social-btn">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="field">
                     <input type="text" placeholder="الاسم الكامل" required>
                 </div>
-                <div class="input-group">
-                    <i class="fas fa-envelope"></i>
+                <div class="field">
                     <input type="email" placeholder="البريد الإلكتروني" required>
                 </div>
-            </div>
-            <div class="input-group">
-                <i class="fas fa-comment"></i>
-                <textarea placeholder="رسالتك..." rows="5" required></textarea>
-            </div>
-            <button type="submit" class="glass-btn primary-btn">
-                <i class="fas fa-paper-plane"></i>
-                إرسال الرسالة
-            </button>
-        </form>
+                <div class="field">
+                    <textarea placeholder="رسالتك..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-lux btn-primary full">
+                    <span>أرسل الرسالة</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
     </section>
 
-    <!-- Admin Lock Button -->
-    <button class="admin-trigger" onclick="showAdminLock()" title="لوحة التحكم">
-        <i class="fas fa-lock"></i>
-    </button>
-
-    <!-- Admin Lock Modal -->
-    <div id="adminLockModal" class="glass-modal">
-        <div class="glass-card lock-card">
-            <div class="lock-header">
-                <div class="lock-icon"><i class="fas fa-shield-halved"></i></div>
-                <h2>لوحة التحكم</h2>
-                <p>أدخل رمز الدخول للمتابعة</p>
-            </div>
-            <div class="pin-input-container">
-                <div class="input-glass">
-                    <i class="fas fa-key"></i>
-                    <input type="password" id="adminPasswordInput" placeholder="رمز الدخول (nabaafashion)" 
-                           style="text-align:center;font-size:1.1rem;">
-                </div>
-                <div id="pinError" class="pin-error"></div>
-            </div>
-            <div class="lock-actions">
-                <button class="glass-btn secondary-btn" onclick="closeAdminLock()">
-                    <i class="fas fa-times"></i> إلغاء
-                </button>
-                <button class="glass-btn primary-btn" onclick="verifyPin()">
-                    <i class="fas fa-arrow-right"></i> دخول
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Admin Panel -->
-    <div id="adminPanel" class="admin-panel glass-panel">
-        <div class="panel-header">
-            <div class="panel-title">
-                <i class="fas fa-gem"></i>
-                <h2>إدارة المنتجات</h2>
-            </div>
-            <button class="close-panel" onclick="closeAdminPanel()">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        
-        <form id="productForm" class="admin-form">
-            <div class="form-section">
-                <h3><i class="fas fa-image"></i> صورة المنتج</h3>
-                <div class="upload-glass" id="uploadArea">
-                    <input type="file" id="imageUpload" accept="image/*" hidden onchange="handleImageUpload(event)">
-                    <div class="upload-content">
-                        <i class="fas fa-cloud-upload-alt upload-main-icon"></i>
-                        <p>اسحب وأفلت الصورة هنا</p>
-                        <span class="upload-divider">أو</span>
-                        <button type="button" class="glass-btn secondary-btn" onclick="document.getElementById('imageUpload').click()">
-                            <i class="fas fa-folder-open"></i> اختر صورة
-                        </button>
-                        <p class="upload-hint">سيتم الرفع إلى Cloudinary تلقائياً</p>
-                    </div>
-                </div>
-                <div id="uploadProgress" class="upload-progress"></div>
-                <div id="imagePreview" class="image-preview-glass"></div>
-                <input type="hidden" id="productImage" required>
-            </div>
-
-            <div class="form-section">
-                <h3><i class="fas fa-info-circle"></i> تفاصيل المنتج</h3>
-                <div class="input-glass">
-                    <i class="fas fa-tag"></i>
-                    <input type="text" id="productName" placeholder="اسم المنتج" required>
-                </div>
-                <div class="input-glass">
-                    <i class="fas fa-money-bill-wave"></i>
-                    <input type="number" id="productPrice" placeholder="السعر (درهم إماراتي)" required>
-                </div>
-                <div class="input-glass">
-                    <i class="fas fa-layer-group"></i>
-                    <select id="productCategory" required>
-                        <option value="">اختر التصنيف...</option>
-                        <option value="oud">🪵 عود</option>
-                        <option value="musk">🤍 مسك</option>
-                        <option value="floral">🌸 زهري</option>
-                        <option value="oriental">🌙 شرقي</option>
-                        <option value="clothing">👕 ملابس خليجية</option>
-                    </select>
-                </div>
-                <div class="input-glass">
-                    <i class="fas fa-align-left"></i>
-                    <textarea id="productDescription" placeholder="وصف المنتج..." rows="4" required></textarea>
-                </div>
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="glass-btn primary-btn">
-                    <i class="fas fa-plus-circle"></i> إضافة المنتج
-                </button>
-                <button type="button" class="glass-btn secondary-btn" onclick="resetAdminForm()">
-                    <i class="fas fa-redo"></i> مسح النموذج
-                </button>
-            </div>
-        </form>
-    </div>
-
-    <!-- Shopping Cart Modal -->
-    <div id="cartModal" class="glass-modal">
-        <div class="glass-card cart-card">
-            <div class="cart-header">
-                <h2><i class="fas fa-shopping-bag"></i> سلة التسوق</h2>
-                <button class="close-cart" onclick="toggleCart()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div id="cartItems" class="cart-items">
-                <div class="empty-cart-state">
-                    <i class="fas fa-shopping-bag"></i>
-                    <p>سلة التسوق فارغة</p>
-                    <span>ابدأ التسوق وأضف منتجاتك المفضلة</span>
-                </div>
-            </div>
-            <div class="cart-footer">
-                <div class="cart-total">
-                    <span>المجموع:</span>
-                    <span id="cartTotal" class="total-price">0 درهم</span>
-                </div>
-                <button class="glass-btn primary-btn full-width" onclick="checkout()">
-                    <i class="fas fa-credit-card"></i> إتمام الشراء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="glass-footer">
-        <div class="footer-content">
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="lux-footer">
+        <div class="footer-inner">
             <div class="footer-brand">
-                <i class="fas fa-gem"></i>
+                <div class="brand-mark lg"><i class="fas fa-gem"></i></div>
                 <h3>{SITE_NAME}</h3>
-                <p>عطور وملابس خليجية فاخرة</p>
+                <p>Luxury Perfumes & Gulf Fashion</p>
             </div>
             <div class="footer-links">
-                <h4>روابط سريعة</h4>
-                <a href="#home">الرئيسية</a>
-                <a href="#products">المنتجات</a>
-                <a href="#about">من نحن</a>
-                <a href="#contact">اتصل بنا</a>
+                <h4>الموقع</h4>
+                <a href="#home" data-link>الرئيسية</a>
+                <a href="#collection" data-link>المجموعة</a>
+                <a href="#story" data-link>قصتنا</a>
+                <a href="#contact" data-link>تواصل</a>
+            </div>
+            <div class="footer-links">
+                <h4>سياسات</h4>
+                <a href="#">الشحن والتوصيل</a>
+                <a href="#">الإرجاع والاستبدال</a>
+                <a href="#">الخصوصية</a>
+                <a href="#">الشروط</a>
             </div>
             <div class="footer-contact">
-                <h4>تواصل معنا</h4>
-                <p><i class="fas fa-envelope"></i> {CONTACT_EMAIL}</p>
-                <p><i class="fas fa-phone"></i> {CONTACT_PHONE}</p>
-                <p><i class="fas fa-map-marker-alt"></i> دبي، الإمارات العربية المتحدة</p>
-                <div class="social-icons">
-                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                    <a href="https://wa.me/{CONTACT_PHONE.replace('+', '').replace(' ', '')}" class="social-icon" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
-                </div>
+                <h4>تواصل</h4>
+                <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
+                <a href="tel:{CONTACT_PHONE}" dir="ltr">{CONTACT_PHONE}</a>
+                <p>دبي، الإمارات</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 {SITE_NAME} - جميع الحقوق محفوظة | الأسعار بالدرهم الإماراتي (AED)</p>
+            <span>© 2026 {SITE_NAME}. جميع الحقوق محفوظة.</span>
+            <span>صُنع بـ <i class="fas fa-heart gold"></i> في دبي</span>
         </div>
     </footer>
 
-    <!-- Toast Notifications -->
+    <!-- ═══════════ ADMIN ═══════════ -->
+    <button class="admin-trigger" onclick="showAdminLock()" aria-label="لوحة التحكم">
+        <i class="fas fa-lock"></i>
+    </button>
+
+    <div id="adminLockModal" class="lux-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeAdminLock()"><i class="fas fa-times"></i></button>
+            <div class="modal-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>لوحة التحكم</h3>
+            <p>أدخل رمز الدخول</p>
+            <input type="password" id="adminPasswordInput" class="lux-input" placeholder="رمز الدخول">
+            <div id="pinError" class="error-msg"></div>
+            <button class="btn-lux btn-primary full" onclick="verifyPin()">دخول</button>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+        <div class="panel-head">
+            <h2><i class="fas fa-gem"></i> إدارة المنتجات</h2>
+            <button class="close-panel" onclick="closeAdminPanel()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="productForm" class="panel-body">
+            <div class="panel-section">
+                <h3>صورة المنتج</h3>
+                <div class="upload-glass" id="uploadArea">
+                    <input type="file" id="imageUpload" accept="image/*" hidden onchange="handleImageUpload(event)">
+                    <i class="fas fa-cloud-arrow-up upload-icon"></i>
+                    <p>اسحب الصورة هنا أو اضغط</p>
+                    <button type="button" class="btn-lux btn-ghost sm" onclick="document.getElementById('imageUpload').click()">
+                        اختر صورة
+                    </button>
+                </div>
+                <div id="uploadProgress" class="upload-progress"></div>
+                <div id="imagePreview" class="img-preview"></div>
+                <input type="hidden" id="productImage" required>
+            </div>
+            <div class="panel-section">
+                <h3>التفاصيل</h3>
+                <input type="text" id="productName" class="lux-input" placeholder="اسم المنتج" required>
+                <input type="number" id="productPrice" class="lux-input" placeholder="السعر (درهم)" required>
+                <select id="productCategory" class="lux-input" required>
+                    <option value="">اختر التصنيف</option>
+                    <option value="oud">عود</option>
+                    <option value="musk">مسك</option>
+                    <option value="floral">زهري</option>
+                    <option value="oriental">شرقي</option>
+                    <option value="clothing">ملابس</option>
+                </select>
+                <textarea id="productDescription" class="lux-input" rows="4" placeholder="الوصف" required></textarea>
+            </div>
+            <div class="panel-actions">
+                <button type="submit" class="btn-lux btn-primary"><i class="fas fa-plus"></i> إضافة</button>
+                <button type="button" class="btn-lux btn-ghost" onclick="resetAdminForm()">مسح</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ═══════════ CART ═══════════ -->
+    <div id="cartModal" class="lux-modal">
+        <div class="modal-card cart-modal-card">
+            <button class="modal-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-shopping-bag"></i> سلة التسوق</h3>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total-row">
+                <span>المجموع:</span>
+                <span id="cartTotal" class="gold-shine">0 درهم</span>
+            </div>
+            <button class="btn-lux btn-primary full" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> إتمام الشراء
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════ SEARCH ═══════════ -->
+    <div id="searchModal" class="lux-modal">
+        <div class="modal-card search-modal-card">
+            <button class="modal-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+            <h3>البحث</h3>
+            <input type="text" id="searchInput" class="lux-input" placeholder="ابحث عن منتج..." oninput="performSearch(this.value)">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════ TOAST ═══════════ -->
     <div id="toastContainer" class="toast-container"></div>
 
     <script>
-        // تمرير إعدادات Cloudinary إلى JavaScript
         window.NABAA_CONFIG = {{
             cloudName: "{CLOUDINARY_CLOUD_NAME}",
             apiKey: "{CLOUDINARY_API_KEY}",
             uploadPreset: "{CLOUDINARY_UPLOAD_PRESET}",
             folder: "{CLOUDINARY_FOLDER}",
             adminPin: "{ADMIN_PIN}",
-            adminEmail: "{ADMIN_EMAIL}"
+            adminEmail: "{CONTACT_EMAIL}"
         }};
     </script>
     <script src="js/products.js"></script>
@@ -435,848 +447,1352 @@ def create_index_html():
     
     with open('index.html', 'w', encoding='utf-8') as f:
         f.write(html)
-    print("✅ تم إنشاء: index.html")
+    print("✅ index.html")
 
 
 # ============================================================
-# 🎨 CSS: glass-morphism.css
+# 💎 css/luxury.css - التصميم الفاخر الرئيسي
 # ============================================================
-def create_glass_morphism_css():
-    css = f'''/* ========================================
-   GLASS MORPHISM - NABAAFASHION GOLD THEME
-   ======================================== */
+def create_luxury_css():
+    css = f'''/* ============================================
+   NABAAFASHION v2.0 - ULTRA LUXURY
+   ============================================ */
 
 :root {{
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    --glass-blur: blur(20px);
-    
     --gold: {GOLD_PRIMARY};
     --gold-light: {GOLD_LIGHT};
     --gold-dark: {GOLD_DARK};
     --gold-deep: {GOLD_DEEP};
     --gold-gradient: linear-gradient(135deg, {GOLD_DARK} 0%, {GOLD_PRIMARY} 50%, {GOLD_LIGHT} 100%);
-    --gold-shine: linear-gradient(135deg, {GOLD_LIGHT} 0%, {GOLD_PRIMARY} 50%, {GOLD_DARK} 100%);
+    --gold-shine: linear-gradient(135deg, {GOLD_LIGHT} 0%, {GOLD_PRIMARY} 40%, {GOLD_DARK} 70%, {GOLD_PRIMARY} 100%);
     
-    --bg-primary: #050505;
-    --bg-secondary: #0f0f0f;
+    --bg: #050505;
+    --bg-elev: #0a0a0a;
+    --surface: rgba(255, 255, 255, 0.03);
+    --border: rgba(212, 175, 55, 0.15);
+    --border-hover: rgba(212, 175, 55, 0.4);
     
-    --text-primary: #ffffff;
-    --text-secondary: rgba(255, 255, 255, 0.7);
-    --text-gold: {GOLD_PRIMARY};
+    --text: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.65);
+    --text-dim: rgba(255, 255, 255, 0.4);
+    
+    --ff-display: 'Playfair Display', serif;
+    --ff-body: 'Cairo', sans-serif;
+    --ff-serif: 'Cormorant Garamond', serif;
 }}
 
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 
+html {{ scroll-behavior: smooth; }}
+
 body {{
-    font-family: 'Cairo', sans-serif;
-    background: radial-gradient(ellipse at top, #1a1408 0%, {GOLD_DEEP}10 30%, var(--bg-primary) 100%);
-    background-attachment: fixed;
-    color: var(--text-primary);
+    font-family: var(--ff-body);
+    background: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
     min-height: 100vh;
-    position: relative;
+    line-height: 1.6;
+    cursor: none;
 }}
 
-.glass-card {{
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    box-shadow: var(--glass-shadow);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}}
+a {{ color: inherit; text-decoration: none; }}
+button {{ font-family: inherit; cursor: none; border: none; background: none; }}
+img {{ max-width: 100%; display: block; }}
 
-.glass-card:hover {{
-    border-color: rgba(212, 175, 55, 0.4);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 60px rgba(212, 175, 55, 0.15);
-    transform: translateY(-3px);
-}}
-
-.glass-btn {{
-    padding: 1rem 2rem;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid var(--glass-border);
-    font-family: 'Cairo', sans-serif;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}}
-
-.glass-btn.primary-btn {{
-    background: var(--gold-gradient);
-    color: #000;
-    border: none;
-    box-shadow: 0 8px 32px rgba(212, 175, 55, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.2);
-    font-weight: 800;
-}}
-
-.glass-btn.primary-btn:hover {{
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.3);
-}}
-
-.glass-btn.secondary-btn {{
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-primary);
-}}
-
-.glass-btn.secondary-btn:hover {{
-    background: rgba(212, 175, 55, 0.15);
-    border-color: rgba(212, 175, 55, 0.5);
-}}
-
-.glass-nav {{
+/* ═══════════ LOADER ═══════════ */
+.loader {{
     position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 1200px;
-    background: rgba(5, 5, 5, 0.7);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 50px;
-    padding: 1rem 2rem;
-    z-index: 1000;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 40px rgba(212, 175, 55, 0.1);
-    transition: all 0.3s ease;
-}}
-
-.glass-nav.scrolled {{
-    top: 10px;
-    background: rgba(5, 5, 5, 0.9);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 60px rgba(212, 175, 55, 0.2);
-}}
-
-.nav-container {{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}}
-
-.logo-section {{
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-}}
-
-.logo-icon {{
-    width: 45px;
-    height: 45px;
-    background: var(--gold-gradient);
-    border-radius: 50%;
+    inset: 0;
+    background: var(--bg);
+    z-index: 99999;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #000;
-    font-size: 1.3rem;
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
-    animation: logoGlow 3s ease-in-out infinite;
+    transition: opacity 0.8s, visibility 0.8s;
 }}
 
-@keyframes logoGlow {{
-    0%, 100% {{ box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }}
-    50% {{ box-shadow: 0 0 45px rgba(212, 175, 55, 0.8); }}
+.loader.hidden {{ opacity: 0; visibility: hidden; }}
+
+.loader-content {{ text-align: center; }}
+
+.loader-logo {{
+    font-size: 4rem;
+    color: var(--gold);
+    animation: loaderPulse 1.5s ease-in-out infinite;
+    margin-bottom: 1.5rem;
 }}
 
-.logo-text {{
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 900;
-    background: var(--gold-gradient);
+@keyframes loaderPulse {{
+    0%, 100% {{ transform: scale(1); filter: drop-shadow(0 0 20px var(--gold)); }}
+    50% {{ transform: scale(1.15); filter: drop-shadow(0 0 40px var(--gold)); }}
+}}
+
+.loader-text {{
+    font-family: var(--ff-display);
+    font-size: 1.8rem;
+    letter-spacing: 6px;
+    background: var(--gold-shine);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    letter-spacing: 1px;
+    animation: shimmer 2s linear infinite;
+    margin-bottom: 2rem;
 }}
 
-.nav-links {{
+@keyframes shimmer {{
+    to {{ background-position: 200% center; }}
+}}
+
+.loader-bar {{
+    width: 200px;
+    height: 2px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto;
+}}
+
+.loader-bar-fill {{
+    height: 100%;
+    width: 0%;
+    background: var(--gold-gradient);
+    animation: loadBar 1.8s ease-in-out forwards;
+}}
+
+@keyframes loadBar {{
+    to {{ width: 100%; }}
+}}
+
+/* ═══════════ CUSTOM CURSOR ═══════════ */
+.cursor-dot {{
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px var(--gold);
+    transition: width 0.2s, height 0.2s;
+}}
+
+.cursor-ring {{
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99997;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+    opacity: 0.6;
+}}
+
+.cursor-ring.hover {{
+    width: 60px;
+    height: 60px;
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--gold-light);
+}}
+
+@media (max-width: 1024px) {{
+    body, button, a {{ cursor: auto; }}
+    .cursor-dot, .cursor-ring {{ display: none; }}
+}}
+
+/* ═══════════ BACKGROUND LAYERS ═══════════ */
+.bg-layer {{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}}
+
+.bg-aurora {{
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.12), transparent 40%),
+                radial-gradient(circle at 80% 60%, rgba(139, 105, 20, 0.15), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.08), transparent 50%);
+    animation: auroraMove 25s ease-in-out infinite;
+    filter: blur(60px);
+}}
+
+@keyframes auroraMove {{
+    0%, 100% {{ transform: translate(0, 0) scale(1); }}
+    33% {{ transform: translate(5%, -5%) scale(1.1); }}
+    66% {{ transform: translate(-5%, 5%) scale(0.95); }}
+}}
+
+.bg-grid {{
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}}
+
+.bg-particles {{
+    position: absolute;
+    inset: 0;
+}}
+
+.particle {{
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--gold);
+    animation: floatParticle linear infinite;
+}}
+
+@keyframes floatParticle {{
+    0% {{ transform: translateY(100vh) scale(0); opacity: 0; }}
+    10% {{ opacity: 0.8; }}
+    90% {{ opacity: 0.3; }}
+    100% {{ transform: translateY(-100vh) scale(1.2); opacity: 0; }}
+}}
+
+/* ═══════════ NAVIGATION ═══════════ */
+.lux-nav {{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1.5rem 3rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}}
+
+.lux-nav.scrolled {{
+    padding: 1rem 3rem;
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}}
+
+.nav-inner {{
+    max-width: 1400px;
+    margin: 0 auto;
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 2rem;
 }}
 
-.nav-link {{
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    position: relative;
-    padding: 0.5rem 0;
+.brand {{
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
 }}
 
-.nav-link::after {{
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
+.brand-mark {{
+    width: 46px;
+    height: 46px;
     background: var(--gold-gradient);
-    transition: width 0.3s ease;
-}}
-
-.nav-link:hover,
-.nav-link.active {{ color: var(--gold); }}
-.nav-link:hover::after,
-.nav-link.active::after {{ width: 100%; }}
-
-.cart-icon-wrapper {{ position: relative; cursor: pointer; }}
-
-.cart-icon {{
-    width: 45px;
-    height: 45px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #000;
     font-size: 1.2rem;
-    transition: all 0.3s ease;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+    animation: brandGlow 3s ease-in-out infinite;
 }}
 
-.cart-icon:hover {{
-    background: rgba(212, 175, 55, 0.2);
-    border-color: rgba(212, 175, 55, 0.6);
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+.brand-mark.lg {{
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+}}
+
+@keyframes brandGlow {{
+    0%, 100% {{ box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }}
+    50% {{ box-shadow: 0 0 40px rgba(212, 175, 55, 0.8); }}
+}}
+
+.brand-text {{ display: flex; flex-direction: column; }}
+
+.brand-main {{
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: var(--gold-shine);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+}}
+
+.brand-sub {{
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+    margin-top: 2px;
+}}
+
+.nav-menu {{
+    display: flex;
+    gap: 2.5rem;
+}}
+
+.nav-item {{
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s;
+    padding: 0.5rem 0;
+}}
+
+.nav-item::after {{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--gold-gradient);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}}
+
+.nav-item:hover, .nav-item.active {{
+    color: var(--gold);
+}}
+
+.nav-item:hover::after, .nav-item.active::after {{
+    width: 100%;
+}}
+
+.nav-actions {{
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}}
+
+.icon-btn {{
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.3s;
+    position: relative;
+}}
+
+.icon-btn:hover {{
+    background: rgba(212, 175, 55, 0.15);
+    border-color: var(--border-hover);
+    color: var(--gold);
+    transform: translateY(-2px);
 }}
 
 .cart-badge {{
     position: absolute;
-    top: -5px;
-    right: -5px;
-    width: 22px;
-    height: 22px;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
     background: var(--gold-gradient);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #000;
+    border-radius: 10px;
     font-size: 0.7rem;
-    font-weight: bold;
-    color: #000;
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
 }}
 
-.gold-text {{
-    background: var(--gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}}
-
-@keyframes fadeInUp {{
-    from {{ opacity: 0; transform: translateY(30px); }}
-    to {{ opacity: 1; transform: translateY(0); }}
-}}
-
-.animate-fadeInUp {{ animation: fadeInUp 0.6s ease forwards; }}
-
-::-webkit-scrollbar {{ width: 8px; }}
-::-webkit-scrollbar-track {{ background: rgba(255, 255, 255, 0.05); }}
-::-webkit-scrollbar-thumb {{ background: var(--gold-gradient); border-radius: 10px; }}
-::-webkit-scrollbar-thumb:hover {{ background: var(--gold-light); }}
-'''
-    
-    with open('css/glass-morphism.css', 'w', encoding='utf-8') as f:
-        f.write(css)
-    print("✅ تم إنشاء: css/glass-morphism.css")
-
-
-# ============================================================
-# 🌊 CSS: bubbles.css
-# ============================================================
-def create_bubbles_css():
-    css = '''/* Animated Bubbles & Gold Particles */
-.bubbles-container {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.bubble {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, 
-        rgba(255, 255, 255, 0.1),
-        rgba(212, 175, 55, 0.08),
-        transparent 70%);
-    border: 1px solid rgba(212, 175, 55, 0.1);
-    backdrop-filter: blur(5px);
-    animation: floatBubble linear infinite;
-}
-
-.bubble-1 { width: 150px; height: 150px; left: 10%; animation-duration: 15s; animation-delay: 0s; }
-.bubble-2 { width: 100px; height: 100px; left: 25%; animation-duration: 18s; animation-delay: 2s; }
-.bubble-3 { width: 200px; height: 200px; left: 40%; animation-duration: 20s; animation-delay: 4s; }
-.bubble-4 { width: 120px; height: 120px; left: 55%; animation-duration: 16s; animation-delay: 1s; }
-.bubble-5 { width: 80px; height: 80px; left: 70%; animation-duration: 22s; animation-delay: 3s; }
-.bubble-6 { width: 180px; height: 180px; left: 85%; animation-duration: 19s; animation-delay: 5s; }
-.bubble-7 { width: 90px; height: 90px; left: 15%; animation-duration: 17s; animation-delay: 2.5s; }
-.bubble-8 { width: 160px; height: 160px; left: 50%; animation-duration: 21s; animation-delay: 1.5s; }
-.bubble-9 { width: 110px; height: 110px; left: 75%; animation-duration: 23s; animation-delay: 3.5s; }
-.bubble-10 { width: 140px; height: 140px; left: 35%; animation-duration: 24s; animation-delay: 4.5s; }
-
-@keyframes floatBubble {
-    0% { transform: translateY(100vh) scale(0); opacity: 0; }
-    10% { opacity: 0.8; }
-    50% { transform: translateY(50vh) translateX(50px) scale(1); opacity: 0.6; }
-    90% { opacity: 0.2; }
-    100% { transform: translateY(-20vh) translateX(-50px) scale(0.5); opacity: 0; }
-}
-
-.particles {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.particle {
-    position: absolute;
-    width: 4px; height: 4px;
-    background: radial-gradient(circle, #F4E4C1, #D4AF37);
-    border-radius: 50%;
-    animation: particleFloat linear infinite;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.8), 0 0 24px rgba(212, 175, 55, 0.4);
-}
-
-@keyframes particleFloat {
-    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 0.5; }
-    100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
-}
-'''
-    
-    with open('css/bubbles.css', 'w', encoding='utf-8') as f:
-        f.write(css)
-    print("✅ تم إنشاء: css/bubbles.css")
-
-
-# ============================================================
-# 💎 CSS: style.css
-# ============================================================
-def create_style_css():
-    css = '''/* ========================================
-   MAIN STYLES - NABAAFASHION
-   ======================================== */
-
-.hero-section {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    position: relative;
-    z-index: 1;
-}
-
-.hero-card {
-    max-width: 750px;
-    padding: 4rem;
-    text-align: center;
-    animation: fadeInUp 1s ease;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.premium-badge {
-    display: inline-block;
-    padding: 0.5rem 2rem;
-    background: rgba(212, 175, 55, 0.15);
-    border: 1px solid rgba(212, 175, 55, 0.4);
-    border-radius: 50px;
-    color: var(--gold);
-    font-weight: 600;
-    margin-bottom: 2rem;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
-}
-
-.hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.3;
-}
-
-.hero-description {
-    color: var(--text-secondary);
-    font-size: 1.2rem;
-    margin-bottom: 2.5rem;
-    line-height: 1.8;
-}
-
-.hero-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.features-section { padding: 5rem 2rem; position: relative; z-index: 1; }
-
-.features-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
-
-.feature-card { padding: 2.5rem; text-align: center; }
-
-.feature-icon {
-    width: 70px; height: 70px;
-    margin: 0 auto 1.5rem;
-    background: var(--gold-gradient);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    color: #000;
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
-}
-
-.feature-card h3 { margin-bottom: 0.5rem; font-size: 1.3rem; color: var(--gold); }
-.feature-card p { color: var(--text-secondary); font-size: 0.9rem; }
-
-.products-section { padding: 5rem 2rem; position: relative; z-index: 1; }
-
-.section-header { text-align: center; margin-bottom: 3rem; }
-
-.section-badge {
-    display: inline-block;
-    padding: 0.5rem 1.5rem;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 50px;
-    color: var(--gold);
-    font-weight: 600;
-    margin-bottom: 1rem;
-}
-
-.section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
-    margin-bottom: 1rem;
-}
-
-.section-description { color: var(--text-secondary); font-size: 1.1rem; }
-
-.filter-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 3rem;
-    flex-wrap: wrap;
-}
-
-.filter-btn {
-    padding: 0.8rem 1.5rem;
-    border-radius: 50px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-family: 'Cairo', sans-serif;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    backdrop-filter: blur(10px);
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-    background: var(--gold-gradient);
-    color: #000;
-    border-color: transparent;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-}
-
-.products-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.product-card {
-    position: relative;
-    overflow: hidden;
-    animation: fadeInUp 0.6s ease forwards;
-    border: 1px solid rgba(212, 175, 55, 0.15);
-}
-
-.product-badge {
-    position: absolute;
-    top: 1rem; right: 1rem;
-    padding: 0.3rem 1rem;
-    background: var(--gold-gradient);
-    color: #000;
-    border-radius: 50px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    z-index: 2;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
-}
-
-.product-image-wrapper {
-    position: relative;
-    overflow: hidden;
-    border-radius: 20px 20px 0 0;
-}
-
-.product-image {
-    width: 100%;
-    height: 350px;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-}
-
-.product-card:hover .product-image { transform: scale(1.1); }
-
-.product-info { padding: 1.5rem; }
-
-.product-name {
-    font-size: 1.5rem;
-    color: var(--gold);
-    margin-bottom: 0.5rem;
-    font-family: 'Playfair Display', serif;
-}
-
-.product-description {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-}
-
-.product-price {
-    font-size: 2rem;
-    font-weight: 900;
-    background: var(--gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 1rem;
-}
-
-.product-actions { display: flex; gap: 0.5rem; }
-
-.product-actions .glass-btn {
-    flex: 1;
-    padding: 0.8rem;
-    font-size: 0.9rem;
-    justify-content: center;
-}
-
-.about-section { padding: 5rem 2rem; position: relative; z-index: 1; }
-
-.about-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-}
-
-.about-text h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.about-text p {
-    color: var(--text-secondary);
-    line-height: 1.8;
-    margin-bottom: 2rem;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
-.stat-card { text-align: center; padding: 1.5rem; border: 1px solid rgba(212, 175, 55, 0.15); }
-
-.stat-number {
-    font-size: 1.8rem;
-    font-weight: 900;
-    background: var(--gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: block;
-}
-
-.stat-label { color: var(--text-secondary); font-size: 0.9rem; }
-
-.image-frame {
-    height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid rgba(212, 175, 55, 0.3);
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(0, 0, 0, 0.3));
-}
-
-.frame-content { text-align: center; font-size: 1.5rem; color: var(--gold); }
-
-.frame-content i {
-    font-size: 5rem;
-    margin-bottom: 1rem;
-    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
-}
-
-.contact-section { padding: 5rem 2rem; position: relative; z-index: 1; }
-
-.contact-form { max-width: 600px; margin: 0 auto; padding: 3rem; }
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.input-group { position: relative; margin-bottom: 1rem; }
-
-.input-group i {
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gold);
-}
-
-.input-group input,
-.input-group textarea {
-    width: 100%;
-    padding: 1rem 3rem 1rem 1rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
-    border-radius: 15px;
-    color: var(--text-primary);
-    font-family: 'Cairo', sans-serif;
-    transition: all 0.3s ease;
-}
-
-.input-group input:focus,
-.input-group textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
-}
-
-.glass-footer {
-    background: rgba(5, 5, 5, 0.8);
-    backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-    padding: 4rem 2rem 2rem;
-    position: relative;
-    z-index: 1;
-}
-
-.footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
-
-.footer-brand i { font-size: 2rem; color: var(--gold); }
-
-.footer-brand h3 {
-    background: var(--gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin: 0.5rem 0;
-}
-
-.footer-links a {
-    display: block;
-    color: var(--text-secondary);
-    text-decoration: none;
-    padding: 0.3rem 0;
-    transition: color 0.3s ease;
-}
-
-.footer-links a:hover { color: var(--gold); }
-
-.social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
-
-.social-icon {
-    width: 40px; height: 40px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
-    transition: all 0.3s ease;
-    text-decoration: none;
-}
-
-.social-icon:hover {
-    background: var(--gold-gradient);
-    color: #000;
-    border-color: transparent;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-}
-
-.footer-bottom {
-    text-align: center;
-    padding-top: 2rem;
-    margin-top: 2rem;
-    border-top: 1px solid rgba(212, 175, 55, 0.1);
-    color: var(--text-secondary);
-}
-
-.modal {
+.menu-toggle {{
     display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
-    z-index: 2000;
+    flex-direction: column;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
-}
+}}
 
-.modal.active { display: flex; }
+.menu-toggle span {{
+    width: 22px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: all 0.3s;
+}}
 
-.toast-container {
+/* Mobile Menu */
+.mobile-menu {{
     position: fixed;
-    top: 20px; right: 20px;
-    z-index: 3000;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 320px;
+    height: 100vh;
+    background: rgba(5, 5, 5, 0.98);
+    backdrop-filter: blur(30px);
+    z-index: 999;
+    padding: 6rem 2rem 2rem;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-}
+    gap: 1.5rem;
+}}
 
-.toast {
-    padding: 1rem 2rem;
-    background: rgba(5, 5, 5, 0.9);
+.mobile-menu.open {{ right: 0; }}
+
+.mobile-menu a {{
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.3s;
+}}
+
+.mobile-menu a:hover {{ color: var(--gold); }}
+
+/* ═══════════ HERO ═══════════ */
+.hero {{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+}}
+
+.hero-bg-glow {{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 60%);
+    filter: blur(80px);
+    animation: heroGlow 6s ease-in-out infinite;
+    z-index: -1;
+}}
+
+@keyframes heroGlow {{
+    0%, 100% {{ transform: translate(-50%, -50%) scale(1); opacity: 0.8; }}
+    50% {{ transform: translate(-50%, -50%) scale(1.2); opacity: 1; }}
+}}
+
+.hero-content {{
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+}}
+
+.hero-badge {{
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}}
+
+.badge-line {{
+    width: 40px;
+    height: 1px;
+    background: var(--gold-gradient);
+}}
+
+.hero-title {{
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}}
+
+.title-line {{
+    display: block;
+}}
+
+.gold-shine {{
+    background: var(--gold-shine);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+    font-style: italic;
+}}
+
+.hero-subtitle {{
+    color: var(--text-muted);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.9;
+    margin-bottom: 3rem;
+    max-width: 650px;
+    margin-inline: auto;
+}}
+
+.hero-cta {{
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+}}
+
+.btn-lux {{
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}}
+
+.btn-primary {{
+    background: var(--gold-gradient);
+    color: #000;
+    box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}}
+
+.btn-primary::before {{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}}
+
+.btn-primary:hover::before {{
+    transform: translateX(100%);
+}}
+
+.btn-primary:hover {{
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+}}
+
+.btn-ghost {{
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-hover);
+}}
+
+.btn-ghost:hover {{
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+}}
+
+.btn-lux.full {{ width: 100%; justify-content: center; }}
+.btn-lux.sm {{ padding: 0.6rem 1.2rem; font-size: 0.85rem; }}
+
+.hero-stats {{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 1.5rem 2.5rem;
+    background: var(--surface);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 15px;
-    color: var(--text-primary);
-    animation: slideInRight 0.3s ease;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 175, 55, 0.2);
-}
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}}
 
-.toast.success { border-color: rgba(76, 175, 80, 0.5); }
-.toast.error { border-color: rgba(244, 67, 54, 0.5); }
+.stat {{ text-align: center; }}
 
-@keyframes slideInRight {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-}
+.stat-num {{
+    font-family: var(--ff-display);
+    font-size: 2rem;
+    font-weight: 900;
+    background: var(--gold-shine);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+}}
 
-.full-width { width: 100%; justify-content: center; }
+.stat-lbl {{
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}}
 
-@media (max-width: 768px) {
-    .hero-title { font-size: 2.5rem; }
-    .about-content { grid-template-columns: 1fr; }
-    .products-grid { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .glass-nav { width: 95%; padding: 0.8rem 1rem; }
-    .logo-text { font-size: 1rem; }
-    .section-title { font-size: 2rem; }
-}
+.stat-divider {{
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+}}
+
+.scroll-indicator {{
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}}
+
+.scroll-line {{
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+}}
+
+@keyframes scrollAnim {{
+    0%, 100% {{ transform: scaleY(0.3); transform-origin: top; opacity: 0.3; }}
+    50% {{ transform: scaleY(1); opacity: 1; }}
+}}
+
+/* ═══════════ MARQUEE ═══════════ */
+.marquee {{
+    padding: 2rem 0;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+    border-block: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+}}
+
+.marquee-track {{
+    display: flex;
+    gap: 3rem;
+    animation: marqueeScroll 40s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+}}
+
+.marquee-track span {{
+    color: var(--gold);
+    font-family: var(--ff-serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+}}
+
+@keyframes marqueeScroll {{
+    to {{ transform: translateX(-50%); }}
+}}
+
+/* ═══════════ SECTIONS ═══════════ */
+.collection, .story, .contact {{
+    padding: 8rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}}
+
+.section-head {{
+    text-align: center;
+    margin-bottom: 5rem;
+}}
+
+.eyebrow {{
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--border-hover);
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    background: rgba(212, 175, 55, 0.05);
+}}
+
+.section-title {{
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+}}
+
+.section-desc {{
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+}}
+
+/* ═══════════ FILTER TABS ═══════════ */
+.filter-tabs {{
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+}}
+
+.tab {{
+    padding: 0.7rem 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+}}
+
+.tab:hover {{
+    color: var(--gold);
+    border-color: var(--border-hover);
+}}
+
+.tab.active {{
+    background: var(--gold-gradient);
+    color: #000;
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+}}
+
+/* ═══════════ PRODUCT GRID ═══════════ */
+.product-grid {{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}}
+
+.product-card {{
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}}
+
+.product-card:hover {{
+    border-color: var(--border-hover);
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 60px rgba(212, 175, 55, 0.15);
+}}
+
+.product-badge {{
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.4rem 1rem;
+    background: var(--gold-gradient);
+    color: #000;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    z-index: 2;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+}}
+
+.product-img-wrap {{
+    position: relative;
+    overflow: hidden;
+    height: 340px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(0, 0, 0, 0.3));
+}}
+
+.product-img {{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}}
+
+.product-card:hover .product-img {{
+    transform: scale(1.08);
+}}
+
+.product-info {{
+    padding: 1.8rem 1.5rem;
+}}
+
+.product-cat {{
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}}
+
+.product-name {{
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+}}
+
+.product-desc {{
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}}
+
+.product-foot {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}}
+
+.product-price {{
+    font-family: var(--ff-display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    background: var(--gold-shine);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+}}
+
+.product-price small {{
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+    margin-right: 0.3rem;
+}}
+
+.add-btn {{
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gold-gradient);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}}
+
+.add-btn:hover {{
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+}}
+
+/* ═══════════ STORY ═══════════ */
+.story {{
+    background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.03), transparent);
+}}
+
+.story-grid {{
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+}}
+
+.story-frame {{
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(0, 0, 0, 0.4));
+    border: 1px solid var(--border-hover);
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 80px rgba(212, 175, 55, 0.1);
+}}
+
+.story-frame::before {{
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}}
+
+.story-ornament {{
+    font-size: 5rem;
+    color: var(--gold);
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.6));
+    animation: storyFloat 4s ease-in-out infinite;
+    margin-bottom: 2rem;
+}}
+
+@keyframes storyFloat {{
+    0%, 100% {{ transform: translateY(0); }}
+    50% {{ transform: translateY(-15px); }}
+}}
+
+.story-label {{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    font-size: 0.75rem;
+}}
+
+.story-year {{
+    font-family: var(--ff-display);
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+}}
+
+.story-p {{
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+}}
+
+.story-p strong {{ color: var(--gold); }}
+
+.story-features {{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+}}
+
+.feature {{
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.3s;
+}}
+
+.feature:hover {{
+    border-color: var(--border-hover);
+    transform: translateX(-4px);
+}}
+
+.feature i {{
+    color: var(--gold);
+    font-size: 1.2rem;
+}}
+
+.feature span {{
+    font-size: 0.85rem;
+    color: var(--text);
+}}
+
+/* ═══════════ CONTACT ═══════════ */
+.contact-wrap {{
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}}
+
+.contact-info {{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}}
+
+.info-item {{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.3s;
+}}
+
+.info-item:hover {{
+    border-color: var(--border-hover);
+    transform: translateX(-4px);
+}}
+
+.info-icon {{
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--gold-gradient);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}}
+
+.info-label {{
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+}}
+
+.info-value {{
+    color: var(--text);
+    font-weight: 600;
+    transition: color 0.3s;
+}}
+
+.info-value:hover {{ color: var(--gold); }}
+
+.social-row {{
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}}
+
+.social-btn {{
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}}
+
+.social-btn:hover {{
+    background: var(--gold-gradient);
+    color: #000;
+    border-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}}
+
+.contact-form {{
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}}
+
+.field input, .field textarea {{
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    resize: vertical;
+}}
+
+.field input:focus, .field textarea:focus {{
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+}}
+
+/* ═══════════ FOOTER ═══════════ */
+.lux-footer {{
+    background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.03));
+    border-top: 1px solid var(--border);
+    padding: 5rem 2rem 2rem;
+}}
+
+.footer-inner {{
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+}}
+
+.footer-brand {{
+    text-align: center;
+}}
+
+.footer-brand h3 {{
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    background: var(--gold-shine);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}}
+
+.footer-brand p {{
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}}
+
+.footer-links h4, .footer-contact h4 {{
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}}
+
+.footer-links a, .footer-contact a {{
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 0.3rem 0;
+    transition: all 0.3s;
+}}
+
+.footer-links a:hover, .footer-contact a:hover {{
+    color: var(--gold);
+    padding-right: 5px;
+}}
+
+.footer-contact p {{
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 0.3rem 0;
+}}
+
+.footer-bottom {{
+    max-width: 1400px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}}
+
+.footer-bottom i.gold {{ color: var(--gold); }}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 1024px) {{
+    .nav-menu {{ display: none; }}
+    .menu-toggle {{ display: flex; }}
+    .lux-nav {{ padding: 1rem 1.5rem; }}
+    .story-grid, .contact-wrap {{ grid-template-columns: 1fr; gap: 3rem; }}
+    .footer-inner {{ grid-template-columns: 1fr 1fr; }}
+}}
+
+@media (max-width: 640px) {{
+    .hero {{ padding: 6rem 1.2rem 3rem; }}
+    .hero-stats {{ flex-direction: column; gap: 1.2rem; padding: 1.5rem; }}
+    .stat-divider {{ width: 40px; height: 1px; }}
+    .collection, .story, .contact {{ padding: 5rem 1.2rem; }}
+    .product-grid {{ grid-template-columns: 1fr; }}
+    .footer-inner {{ grid-template-columns: 1fr; text-align: center; }}
+    .footer-bottom {{ flex-direction: column; text-align: center; }}
+    .story-features {{ grid-template-columns: 1fr; }}
+    .contact-form {{ padding: 1.5rem; }}
+    .brand-sub {{ display: none; }}
+}}
 '''
     
-    with open('css/style.css', 'w', encoding='utf-8') as f:
+    with open('css/luxury.css', 'w', encoding='utf-8') as f:
         f.write(css)
-    print("✅ تم إنشاء: css/style.css")
+    print("✅ css/luxury.css")
 
 
 # ============================================================
-# 🔐 CSS: admin.css
+# ✨ css/animations.css
+# ============================================================
+def create_animations_css():
+    css = '''/* Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal:nth-child(1) { transition-delay: 0.1s; }
+.reveal:nth-child(2) { transition-delay: 0.2s; }
+.reveal:nth-child(3) { transition-delay: 0.3s; }
+.reveal:nth-child(4) { transition-delay: 0.4s; }
+.reveal:nth-child(5) { transition-delay: 0.5s; }
+
+/* Product Card Entrance */
+.product-card {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    animation: cardIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cardIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.product-card:nth-child(1) { animation-delay: 0.05s; }
+.product-card:nth-child(2) { animation-delay: 0.1s; }
+.product-card:nth-child(3) { animation-delay: 0.15s; }
+.product-card:nth-child(4) { animation-delay: 0.2s; }
+.product-card:nth-child(5) { animation-delay: 0.25s; }
+.product-card:nth-child(6) { animation-delay: 0.3s; }
+.product-card:nth-child(7) { animation-delay: 0.35s; }
+.product-card:nth-child(8) { animation-delay: 0.4s; }
+'''
+    
+    with open('css/animations.css', 'w', encoding='utf-8') as f:
+        f.write(css)
+    print("✅ css/animations.css")
+
+
+# ============================================================
+# 🔐 css/admin.css
 # ============================================================
 def create_admin_css():
-    css = '''/* ========================================
-   ADMIN PANEL & PIN LOCK - NABAAFASHION
-   ======================================== */
-
+    css = '''/* Admin Panel */
 .admin-trigger {
     position: fixed;
-    bottom: 30px; left: 30px;
-    width: 60px; height: 60px;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    background: rgba(5, 5, 5, 0.8);
+    background: rgba(5, 5, 5, 0.9);
     backdrop-filter: blur(20px);
     border: 2px solid rgba(212, 175, 55, 0.4);
     color: var(--gold);
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     cursor: pointer;
     z-index: 999;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.3);
 }
 
 .admin-trigger:hover {
-    transform: scale(1.1);
+    transform: scale(1.1) rotate(10deg);
     border-color: var(--gold);
     box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
 }
 
-.glass-modal {
+.lux-modal {
     display: none;
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    inset: 0;
     background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(15px);
     z-index: 2000;
     align-items: center;
     justify-content: center;
+    padding: 1rem;
 }
 
-.glass-modal.active { display: flex; }
+.lux-modal.active { display: flex; }
 
-.lock-card {
-    width: 90%;
-    max-width: 450px;
-    padding: 3rem;
+.modal-card {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(30px);
+    border: 1px solid var(--border-hover);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
     text-align: center;
-    animation: scaleIn 0.3s ease;
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    animation: modalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(212, 175, 55, 0.15);
 }
 
-@keyframes scaleIn {
-    from { transform: scale(0.9); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-.lock-header { margin-bottom: 2rem; }
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
 
-.lock-icon {
-    width: 80px; height: 80px;
+.modal-close:hover {
+    background: rgba(244, 67, 54, 0.2);
+    border-color: #f44336;
+    color: #f44336;
+}
+
+.modal-icon {
+    width: 80px;
+    height: 80px;
     margin: 0 auto 1.5rem;
     background: var(--gold-gradient);
     border-radius: 50%;
@@ -1286,79 +1802,104 @@ def create_admin_css():
     font-size: 2rem;
     color: #000;
     box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
-    animation: pulse 2s ease-in-out infinite;
+    animation: iconPulse 2s ease-in-out infinite;
 }
 
-@keyframes pulse {
+@keyframes iconPulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.05); }
 }
 
-.lock-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--gold); }
-.lock-header p { color: var(--text-secondary); }
+.modal-card h3 {
+    font-family: var(--ff-display);
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
 
-.pin-input-container { margin-bottom: 2rem; }
-
-.pin-error {
-    color: #f44336;
+.modal-card > p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
     font-size: 0.9rem;
+}
+
+.lux-input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+}
+
+.lux-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+.error-msg {
+    color: #f44336;
+    font-size: 0.85rem;
     min-height: 20px;
-    margin-top: 0.5rem;
+    margin-bottom: 1rem;
 }
 
-.lock-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-}
-
+/* Admin Panel Slide */
 .admin-panel {
     position: fixed;
-    top: 0; left: -100%;
+    top: 0;
+    left: -100%;
     width: 100%;
-    max-width: 500px;
+    max-width: 480px;
     height: 100vh;
     background: rgba(5, 5, 5, 0.98);
     backdrop-filter: blur(30px);
-    border-right: 1px solid rgba(212, 175, 55, 0.3);
+    border-right: 1px solid var(--border);
     z-index: 2001;
-    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
 }
 
 .admin-panel.active { left: 0; }
 
-.panel-header {
+.panel-head {
+    padding: 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     background: rgba(5, 5, 5, 0.98);
-    backdrop-filter: blur(30px);
     z-index: 10;
 }
 
-.panel-title {
+.panel-head h2 {
+    color: var(--gold);
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--gold);
 }
 
 .close-panel {
-    width: 40px; height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
-    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.3s;
 }
 
 .close-panel:hover {
@@ -1367,357 +1908,284 @@ def create_admin_css():
     color: #f44336;
 }
 
-.admin-form { padding: 1.5rem; }
+.panel-body { padding: 1.5rem; }
 
-.form-section {
-    margin-bottom: 2rem;
+.panel-section {
+    margin-bottom: 1.5rem;
     padding: 1.5rem;
     background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(212, 175, 55, 0.15);
-    border-radius: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
 }
 
-.form-section h3 {
-    margin-bottom: 1.5rem;
+.panel-section h3 {
     color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    margin-bottom: 1rem;
 }
 
 .upload-glass {
-    border: 2px dashed rgba(212, 175, 55, 0.3);
-    border-radius: 20px;
-    padding: 2rem;
+    border: 2px dashed var(--border-hover);
+    border-radius: 16px;
+    padding: 2rem 1rem;
     text-align: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s;
     background: rgba(212, 175, 55, 0.03);
 }
 
-.upload-glass:hover,
-.upload-glass.highlight {
+.upload-glass:hover {
     border-color: var(--gold);
     background: rgba(212, 175, 55, 0.08);
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
 }
 
-.upload-main-icon {
-    font-size: 3rem;
+.upload-icon {
+    font-size: 2.5rem;
     color: var(--gold);
-    margin-bottom: 1rem;
-    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
-}
-
-.upload-divider {
+    margin-bottom: 0.8rem;
     display: block;
-    margin: 0.5rem 0;
-    color: var(--text-secondary);
 }
 
-.upload-hint {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
+.upload-glass p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
 }
 
-.upload-progress { margin-top: 1rem; color: var(--gold); }
-
-.image-preview-glass {
+.upload-progress {
     margin-top: 1rem;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    font-size: 0.85rem;
+    color: var(--gold);
 }
 
-.image-preview-glass img {
+.img-preview {
+    margin-top: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.img-preview img {
     width: 100%;
-    height: 200px;
+    height: 180px;
     object-fit: cover;
 }
 
-.input-glass {
-    position: relative;
-    margin-bottom: 1rem;
-}
-
-.input-glass i {
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gold);
-    z-index: 1;
-}
-
-.input-glass input,
-.input-glass select,
-.input-glass textarea {
-    width: 100%;
-    padding: 1rem 3rem 1rem 1rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 15px;
-    color: var(--text-primary);
-    font-family: 'Cairo', sans-serif;
-    transition: all 0.3s ease;
-}
-
-.input-glass select { cursor: pointer; }
-
-.input-glass select option {
-    background: #1a1a1a;
-    color: var(--text-primary);
-}
-
-.input-glass input:focus,
-.input-glass select:focus,
-.input-glass textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
-}
-
-.input-glass textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-.form-actions {
+.panel-actions {
     display: flex;
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
 }
 
-.form-actions .glass-btn {
-    flex: 1;
-    justify-content: center;
-}
+.panel-actions button { flex: 1; justify-content: center; }
 
-.cart-card {
-    width: 90%;
+/* Cart Modal */
+.cart-modal-card {
     max-width: 500px;
-    max-height: 80vh;
+    text-align: right;
+}
+
+.cart-items {
+    max-height: 400px;
     overflow-y: auto;
-    animation: scaleIn 0.3s ease;
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    margin: 1.5rem 0;
 }
 
-.cart-header {
+.cart-item {
     display: flex;
-    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
     align-items: center;
-    padding: 1.5rem;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
 }
 
-.cart-header h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--gold);
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
 }
 
-.close-cart {
-    width: 35px; height: 35px;
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.2rem; }
+.cart-item-info p { color: var(--text); font-size: 0.85rem; }
+
+.cart-item-remove {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
-    color: var(--text-secondary);
+    background: rgba(244, 67, 54, 0.15);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    color: #f44336;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    transition: all 0.3s;
 }
 
-.close-cart:hover {
-    background: rgba(244, 67, 54, 0.2);
-    border-color: #f44336;
-    color: #f44336;
+.cart-item-remove:hover {
+    background: rgba(244, 67, 54, 0.3);
+    transform: scale(1.1);
 }
 
-.cart-items { padding: 1.5rem; }
-
-.empty-cart-state {
+.empty-cart {
     text-align: center;
-    padding: 3rem;
-    color: var(--text-secondary);
+    padding: 3rem 1rem;
+    color: var(--text-muted);
 }
 
-.empty-cart-state i {
-    font-size: 4rem;
+.empty-cart i {
+    font-size: 3.5rem;
     color: var(--gold);
-    margin-bottom: 1rem;
     opacity: 0.5;
+    margin-bottom: 1rem;
 }
 
-.cart-footer {
-    padding: 1.5rem;
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.cart-total {
+.cart-total-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 1.2rem 0;
+    border-top: 1px solid var(--border);
     margin-bottom: 1rem;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 
-.total-price {
+.cart-total-row span:last-child {
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
     font-weight: 900;
-    background: var(--gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
-@media (max-width: 768px) {
-    .admin-panel { max-width: 100%; }
+/* Search Modal */
+.search-modal-card {
+    max-width: 600px;
+}
+
+.search-results {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.search-result-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: right;
+}
+
+.search-result-item:hover {
+    border-color: var(--border-hover);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.search-result-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.search-result-item h4 { color: var(--gold); font-size: 0.9rem; }
+.search-result-item p { color: var(--text); font-size: 0.85rem; font-weight: 600; }
+
+/* Toast */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.toast {
+    padding: 1rem 1.5rem;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-hover);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 0.9rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    animation: toastIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 320px;
+}
+
+.toast.success { border-color: rgba(76, 175, 80, 0.6); }
+.toast.error { border-color: rgba(244, 67, 54, 0.6); }
+
+@keyframes toastIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
 }
 '''
     
     with open('css/admin.css', 'w', encoding='utf-8') as f:
         f.write(css)
-    print("✅ تم إنشاء: css/admin.css")
+    print("✅ css/admin.css")
 
 
 # ============================================================
-# 🛒 JS: products.js
+# 🛒 js/products.js
 # ============================================================
 def create_products_js():
-    js = '''// ============================================
-// NABAAFASHION - Products Database & Logic
-// ============================================
-
+    js = '''// NABAAFASHION - Products
 const productsDB = [
-    {
-        id: 1,
-        name: "عطر رويال عود",
-        price: 350,
-        category: "oud",
-        description: "عطر فاخر يجمع بين خشب العود الطبيعي والمسك الأبيض مع لمسات من الورد الطائفي",
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=700&fit=crop",
-        badge: "الأكثر مبيعاً"
-    },
-    {
-        id: 2,
-        name: "عطر ديوان المسك",
-        price: 280,
-        category: "musk",
-        description: "مزيج ساحر من المسك الأبيض والعنبر مع نغمات الفانيليا والزعفران",
-        image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=700&fit=crop",
-        badge: "جديد"
-    },
-    {
-        id: 3,
-        name: "عطر أميري",
-        price: 450,
-        category: "oud",
-        description: "تركيبة ملكية من العود الكمبودي والورد البلغاري مع خشب الصندل",
-        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=700&fit=crop",
-        badge: "حصري"
-    },
-    {
-        id: 4,
-        name: "عطر ليالي الشرق",
-        price: 220,
-        category: "oriental",
-        description: "عطر شرقي أصيل يمزج بين الياسمين والعنبر مع قاعدة من الباتشولي",
-        image: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=700&fit=crop",
-        badge: ""
-    },
-    {
-        id: 5,
-        name: "عطر زهور الربيع",
-        price: 195,
-        category: "floral",
-        description: "باقة من أزهار الربيع مع لمسات من الفواكه المنعشة والمسك الأبيض",
-        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=700&fit=crop",
-        badge: ""
-    },
-    {
-        id: 6,
-        name: "عطر المسك الأبيض",
-        price: 320,
-        category: "musk",
-        description: "مسك أبيض نقي مع لمسات من العنبر والورد الجوري",
-        image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&h=700&fit=crop",
-        badge: "مميز"
-    },
-    {
-        id: 7,
-        name: "كندورة رجالية فاخرة",
-        price: 550,
-        category: "clothing",
-        description: "كندورة إماراتية بيضاء من القطن الفاخر بتصميم عصري وخياطة يدوية",
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=700&fit=crop",
-        badge: "خليجي"
-    },
-    {
-        id: 8,
-        name: "بشت ملكي",
-        price: 1200,
-        category: "clothing",
-        description: "بشت خليجي فاخر بتطريز ذهبي من الحرير الطبيعي - مناسب للمناسبات",
-        image: "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&h=700&fit=crop",
-        badge: "فاخر"
-    },
-    {
-        id: 9,
-        name: "عباية خليجية مطرزة",
-        price: 380,
-        category: "clothing",
-        description: "عباية سوداء أنيقة بتطريز يدوي دقيق من الخيوط الذهبية والفضية",
-        image: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&h=700&fit=crop",
-        badge: ""
-    },
-    {
-        id: 10,
-        name: "غترة وعقال فاخر",
-        price: 180,
-        category: "clothing",
-        description: "طقم غترة وعقال إماراتي أصلي من أجود أنواع القماش",
-        image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&h=700&fit=crop",
-        badge: "جديد"
-    }
+    {id:1, name:"عطر رويال عود", price:350, category:"oud", description:"عود كمبودي فاخر مع مسك أبيض ولمسات ورد طائفي", image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=700&fit=crop", badge:"الأكثر مبيعاً"},
+    {id:2, name:"ديوان المسك", price:280, category:"musk", description:"مسك أبيض نقي مع عنبر وفانيليا وزعفران", image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=700&fit=crop", badge:"جديد"},
+    {id:3, name:"عطر أميري", price:450, category:"oud", description:"عود كمبودي وورد بلغاري وخشب صندل ملكي", image:"https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=700&fit=crop", badge:"حصري"},
+    {id:4, name:"ليالي الشرق", price:220, category:"oriental", description:"ياسمين وعنبر مع قاعدة باتشولي شرقية", image:"https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=700&fit=crop", badge:""},
+    {id:5, name:"زهور الربيع", price:195, category:"floral", description:"أزهار ربيعية مع فواكه منعشة ومسك أبيض", image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=700&fit=crop", badge:""},
+    {id:6, name:"المسك الأبيض", price:320, category:"musk", description:"مسك أبيض نقي مع عنبر وورد جوري", image:"https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&h=700&fit=crop", badge:"مميز"},
+    {id:7, name:"كندورة رجالية", price:550, category:"clothing", description:"كندورة إماراتية من قطن فاخر بخياطة يدوية", image:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=700&fit=crop", badge:"خليجي"},
+    {id:8, name:"بشت ملكي", price:1200, category:"clothing", description:"بشت خليجي فاخر بتطريز ذهبي من الحرير الطبيعي", image:"https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&h=700&fit=crop", badge:"فاخر"},
+    {id:9, name:"عباية مطرزة", price:380, category:"clothing", description:"عباية سوداء أنيقة بتطريز يدوي بخيوط ذهبية", image:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&h=700&fit=crop", badge:""},
+    {id:10, name:"غترة وعقال", price:180, category:"clothing", description:"طقم غترة وعقال إماراتي أصلي فاخر", image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&h=700&fit=crop", badge:"جديد"}
 ];
 
 let products = JSON.parse(localStorage.getItem('nabaafashionProducts')) || productsDB;
 let cart = JSON.parse(localStorage.getItem('nabaafashionCart')) || [];
 
-function saveProducts() {
-    localStorage.setItem('nabaafashionProducts', JSON.stringify(products));
-}
+function saveProducts() { localStorage.setItem('nabaafashionProducts', JSON.stringify(products)); }
+function saveCart() { localStorage.setItem('nabaafashionCart', JSON.stringify(cart)); }
 
-function saveCart() {
-    localStorage.setItem('nabaafashionCart', JSON.stringify(cart));
-}
+const CATEGORY_NAMES = { oud:'عود', musk:'مسك', floral:'زهري', oriental:'شرقي', clothing:'ملابس' };
 
-function displayProducts(filterCategory = 'all') {
-    const grid = document.getElementById('productsGrid');
+function displayProducts(filter = 'all') {
+    const grid = document.getElementById('productGrid');
     if (!grid) return;
     
-    const filtered = filterCategory === 'all' 
-        ? products 
-        : products.filter(p => p.category === filterCategory);
+    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
     
-    grid.innerHTML = filtered.map(product => `
-        <div class="glass-card product-card">
-            ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
-            <div class="product-image-wrapper">
-                <img src="${product.image}" alt="${product.name}" class="product-image" 
-                     onerror="this.src='https://via.placeholder.com/600x700/1a1a1a/D4AF37?text=NABAAFASHION'">
+    grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+            <div class="product-img-wrap">
+                <img src="${p.image}" alt="${p.name}" class="product-img" loading="lazy"
+                     onerror="this.src='https://via.placeholder.com/600x700/1a1a1a/D4AF37?text=NABAA'">
             </div>
             <div class="product-info">
-                <h3 class="product-name">${product.name}</h3>
-                <p class="product-description">${product.description}</p>
-                <div class="product-price">${product.price} درهم</div>
-                <div class="product-actions">
-                    <button class="glass-btn primary-btn" onclick="addToCart(${product.id})">
-                        <i class="fas fa-shopping-cart"></i> إضافة للسلة
+                <div class="product-cat">${CATEGORY_NAMES[p.category] || p.category}</div>
+                <h3 class="product-name">${p.name}</h3>
+                <p class="product-desc">${p.description}</p>
+                <div class="product-foot">
+                    <div class="product-price">${p.price} <small>درهم</small></div>
+                    <button class="add-btn" onclick="addToCart(${p.id})" aria-label="إضافة">
+                        <i class="fas fa-plus"></i>
                     </button>
                 </div>
             </div>
@@ -1725,140 +2193,132 @@ function displayProducts(filterCategory = 'all') {
     `).join('');
 }
 
-function filterProducts(category, event) {
-    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-    if (event && event.target) {
-        const btn = event.target.closest('.filter-btn');
-        if (btn) btn.classList.add('active');
-    }
-    displayProducts(category);
-}
-
-function addToCart(productId) {
-    const product = products.find(p => p.id === productId);
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
     if (product) {
-        cart.push({...product});
+        cart.push({...product, cartId: Date.now()});
         saveCart();
         updateCartCount();
-        showToast('✅ تمت إضافة المنتج إلى السلة', 'success');
+        showToast('✅ تمت إضافة المنتج للسلة', 'success');
     }
 }
 
 function updateCartCount() {
-    const count = document.getElementById('cartCount');
-    if (count) count.textContent = cart.length;
+    const c = document.getElementById('cartCount');
+    if (c) c.textContent = cart.length;
 }
 
 function toggleCart() {
-    const modal = document.getElementById('cartModal');
-    modal.classList.toggle('active');
-    if (modal.classList.contains('active')) displayCartItems();
+    const m = document.getElementById('cartModal');
+    m.classList.toggle('active');
+    if (m.classList.contains('active')) displayCart();
 }
 
-function displayCartItems() {
-    const container = document.getElementById('cartItems');
-    const total = document.getElementById('cartTotal');
-    if (!container || !total) return;
+function displayCart() {
+    const c = document.getElementById('cartItems');
+    const t = document.getElementById('cartTotal');
+    if (!c || !t) return;
     
     if (cart.length === 0) {
-        container.innerHTML = `
-            <div class="empty-cart-state">
-                <i class="fas fa-shopping-bag"></i>
-                <p>سلة التسوق فارغة</p>
-                <span>ابدأ التسوق وأضف منتجاتك المفضلة</span>
-            </div>
-        `;
-        total.textContent = '0 درهم';
+        c.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-bag"></i><p>سلة التسوق فارغة</p></div>`;
+        t.textContent = '0 درهم';
         return;
     }
     
-    container.innerHTML = cart.map((item, index) => `
-        <div style="display:flex;gap:1rem;padding:1rem;border-bottom:1px solid rgba(212,175,55,0.15);align-items:center;">
-            <img src="${item.image}" alt="${item.name}" style="width:70px;height:70px;object-fit:cover;border-radius:12px;border:1px solid rgba(212,175,55,0.3);">
-            <div style="flex:1;">
-                <h4 style="color:var(--gold);margin-bottom:0.3rem;">${item.name}</h4>
-                <p style="font-weight:700;color:var(--text-primary);">${item.price} درهم</p>
+    c.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <p>${item.price} درهم</p>
             </div>
-            <button onclick="removeFromCart(${index})" style="background:rgba(244,67,54,0.1);border:1px solid rgba(244,67,54,0.3);color:#f44336;width:35px;height:35px;border-radius:50%;cursor:pointer;">
+            <button class="cart-item-remove" onclick="removeFromCart(${i})">
                 <i class="fas fa-trash"></i>
             </button>
         </div>
     `).join('');
     
-    const sum = cart.reduce((acc, item) => acc + item.price, 0);
-    total.textContent = `${sum.toLocaleString()} درهم`;
+    const sum = cart.reduce((a, b) => a + b.price, 0);
+    t.textContent = `${sum.toLocaleString()} درهم`;
 }
 
-function removeFromCart(index) {
-    cart.splice(index, 1);
+function removeFromCart(i) {
+    cart.splice(i, 1);
     saveCart();
     updateCartCount();
-    displayCartItems();
-    showToast('🗑️ تم حذف المنتج من السلة', 'success');
+    displayCart();
+    showToast('🗑️ تم حذف المنتج', 'success');
 }
 
 function checkout() {
-    if (cart.length === 0) {
-        showToast('⚠️ سلة التسوق فارغة', 'error');
-        return;
-    }
-    
-    const total = cart.reduce((acc, item) => acc + item.price, 0);
-    showToast(`✅ تم إرسال طلبك بنجاح! المجموع: ${total.toLocaleString()} درهم`, 'success');
+    if (cart.length === 0) { showToast('⚠️ السلة فارغة', 'error'); return; }
+    const total = cart.reduce((a, b) => a + b.price, 0);
+    showToast(`✅ تم إرسال طلبك! المجموع: ${total.toLocaleString()} درهم`, 'success');
     cart = [];
     saveCart();
     updateCartCount();
     toggleCart();
 }
 
-function showToast(message, type = 'success') {
-    const container = document.getElementById('toastContainer');
-    if (!container) return;
-    
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.textContent = message;
-    container.appendChild(toast);
-    
-    setTimeout(() => {
-        toast.style.animation = 'slideInRight 0.3s ease reverse';
-        setTimeout(() => toast.remove(), 300);
-    }, 3000);
+function showToast(msg, type = 'success') {
+    const c = document.getElementById('toastContainer');
+    if (!c) return;
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.textContent = msg;
+    c.appendChild(t);
+    setTimeout(() => { t.style.animation = 'toastIn 0.4s reverse'; setTimeout(() => t.remove(), 400); }, 3000);
 }
 
-function scrollToSection(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-}
-
+// Filter tabs
 document.addEventListener('DOMContentLoaded', () => {
     displayProducts();
     updateCartCount();
+    
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            displayProducts(tab.dataset.filter);
+        });
+    });
 });
+
+// Search
+function openSearch() {
+    document.getElementById('searchModal').classList.add('active');
+    setTimeout(() => document.getElementById('searchInput')?.focus(), 100);
+}
+function closeSearch() { document.getElementById('searchModal').classList.remove('active'); }
+function performSearch(q) {
+    const r = document.getElementById('searchResults');
+    if (!q.trim()) { r.innerHTML = ''; return; }
+    const results = products.filter(p => p.name.includes(q) || p.description.includes(q));
+    r.innerHTML = results.length ? results.map(p => `
+        <div class="search-result-item" onclick="addToCart(${p.id}); closeSearch();">
+            <img src="${p.image}" alt="${p.name}">
+            <div><h4>${p.name}</h4><p>${p.price} درهم</p></div>
+        </div>
+    `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:2rem;">لا نتائج</p>';
+}
 '''
     
     with open('js/products.js', 'w', encoding='utf-8') as f:
         f.write(js)
-    print("✅ تم إنشاء: js/products.js")
+    print("✅ js/products.js")
 
 
 # ============================================================
-# 🔑 JS: admin.js (مع Cloudinary)
+# 🔑 js/admin.js
 # ============================================================
 def create_admin_js():
-    js = f'''// ============================================
-// NABAAFASHION - Admin Panel + Cloudinary Upload
-// ============================================
-
+    js = f'''// Admin Panel + Cloudinary
 const CONFIG = window.NABAA_CONFIG || {{
     cloudName: "{CLOUDINARY_CLOUD_NAME}",
-    apiKey: "{CLOUDINARY_API_KEY}",
     uploadPreset: "{CLOUDINARY_UPLOAD_PRESET}",
     folder: "{CLOUDINARY_FOLDER}",
-    adminPin: "{ADMIN_PIN}",
-    adminEmail: "{ADMIN_EMAIL}"
+    adminPin: "{ADMIN_PIN}"
 }};
-
-let uploadedImageUrl = '';
 
 function showAdminLock() {{
     document.getElementById('adminLockModal').classList.add('active');
@@ -1867,144 +2327,115 @@ function showAdminLock() {{
 
 function closeAdminLock() {{
     document.getElementById('adminLockModal').classList.remove('active');
-    const input = document.getElementById('adminPasswordInput');
-    if (input) input.value = '';
+    const inp = document.getElementById('adminPasswordInput');
+    if (inp) inp.value = '';
     document.getElementById('pinError').textContent = '';
 }}
 
 function verifyPin() {{
-    const input = document.getElementById('adminPasswordInput');
-    const entered = input?.value.trim();
-    
-    if (entered === CONFIG.adminPin) {{
+    const inp = document.getElementById('adminPasswordInput');
+    if (inp?.value.trim() === CONFIG.adminPin) {{
         closeAdminLock();
         openAdminPanel();
-        showToast('✅ مرحباً بك في لوحة التحكم', 'success');
+        showToast('✅ مرحباً بك', 'success');
     }} else {{
-        document.getElementById('pinError').textContent = '❌ رمز الدخول غير صحيح';
-        input.value = '';
-        input.focus();
+        document.getElementById('pinError').textContent = '❌ رمز غير صحيح';
+        inp.value = '';
+        inp.focus();
     }}
 }}
 
 function openAdminPanel() {{
     document.getElementById('adminPanel').classList.add('active');
+    document.body.style.overflow = 'hidden';
 }}
 
 function closeAdminPanel() {{
     document.getElementById('adminPanel').classList.remove('active');
+    document.body.style.overflow = '';
 }}
 
 function resetAdminForm() {{
     document.getElementById('productForm').reset();
-    uploadedImageUrl = '';
     document.getElementById('imagePreview').innerHTML = '';
     document.getElementById('productImage').value = '';
     document.getElementById('uploadProgress').innerHTML = '';
 }}
 
-// ☁️ Cloudinary Upload
 async function uploadToCloudinary(file) {{
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('upload_preset', CONFIG.uploadPreset);
-    formData.append('folder', CONFIG.folder);
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CONFIG.uploadPreset);
+    fd.append('folder', CONFIG.folder);
     
-    const uploadUrl = `https://api.cloudinary.com/v1_1/${{CONFIG.cloudName}}/image/upload`;
-    
-    const progressEl = document.getElementById('uploadProgress');
-    if (progressEl) progressEl.innerHTML = '<p style="color: var(--gold);">⏳ جاري رفع الصورة إلى Cloudinary...</p>';
+    const prog = document.getElementById('uploadProgress');
+    prog.innerHTML = '<p>⏳ جاري الرفع...</p>';
     
     try {{
-        const response = await fetch(uploadUrl, {{
-            method: 'POST',
-            body: formData
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${{CONFIG.cloudName}}/image/upload`, {{
+            method: 'POST', body: fd
         }});
-        
-        if (!response.ok) {{
-            throw new Error('فشل الرفع - تأكد من إعدادات Cloudinary');
-        }}
-        
-        const data = await response.json();
-        
-        if (progressEl) progressEl.innerHTML = '<p style="color: #4caf50;">✅ تم رفع الصورة بنجاح</p>';
-        
+        if (!res.ok) throw new Error('فشل الرفع');
+        const data = await res.json();
+        prog.innerHTML = '<p style="color:#4caf50;">✅ تم الرفع</p>';
         return data.secure_url;
-    }} catch (error) {{
-        console.error('Cloudinary upload error:', error);
-        if (progressEl) progressEl.innerHTML = `<p style="color: #f44336;">❌ فشل الرفع: ${{error.message}}</p>`;
-        
-        // Fallback: Base64 for preview only
-        return new Promise((resolve) => {{
-            const reader = new FileReader();
-            reader.onload = (e) => resolve(e.target.result);
-            reader.readAsDataURL(file);
+    }} catch (e) {{
+        prog.innerHTML = `<p style="color:#f44336;">❌ ${{e.message}}</p>`;
+        return new Promise((res) => {{
+            const r = new FileReader();
+            r.onload = (ev) => res(ev.target.result);
+            r.readAsDataURL(file);
         }});
     }}
 }}
 
-async function handleImageUpload(event) {{
-    const file = event.target.files[0];
+async function handleImageUpload(e) {{
+    const file = e.target.files[0];
     if (!file) return;
-    
-    if (file.size > 10 * 1024 * 1024) {{
-        showToast('⚠️ حجم الصورة كبير جداً (الحد الأقصى 10MB)', 'error');
+    if (file.size > 10*1024*1024) {{
+        showToast('⚠️ الحد الأقصى 10MB', 'error');
         return;
     }}
     
-    // Show preview first
     const reader = new FileReader();
-    reader.onload = (e) => {{
-        document.getElementById('imagePreview').innerHTML = `
-            <img src="${{e.target.result}}" alt="Preview">
-        `;
+    reader.onload = (ev) => {{
+        document.getElementById('imagePreview').innerHTML = `<img src="${{ev.target.result}}">`;
     }};
     reader.readAsDataURL(file);
     
-    // Upload to Cloudinary
-    const cloudUrl = await uploadToCloudinary(file);
-    uploadedImageUrl = cloudUrl;
-    document.getElementById('productImage').value = cloudUrl;
-    
-    if (cloudUrl.startsWith('http')) {{
-        document.getElementById('imagePreview').innerHTML = `
-            <img src="${{cloudUrl}}" alt="Preview">
-        `;
-        showToast('✅ تم رفع الصورة بنجاح إلى Cloudinary', 'success');
+    const url = await uploadToCloudinary(file);
+    document.getElementById('productImage').value = url;
+    if (url.startsWith('http')) {{
+        document.getElementById('imagePreview').innerHTML = `<img src="${{url}}">`;
+        showToast('✅ تم رفع الصورة', 'success');
     }}
 }}
 
-// Drag & Drop
 document.addEventListener('DOMContentLoaded', () => {{
-    const uploadArea = document.getElementById('uploadArea');
-    if (uploadArea) {{
-        uploadArea.addEventListener('dragover', (e) => {{
-            e.preventDefault();
-            uploadArea.classList.add('highlight');
-        }});
-        uploadArea.addEventListener('dragleave', () => {{
-            uploadArea.classList.remove('highlight');
-        }});
-        uploadArea.addEventListener('drop', (e) => {{
-            e.preventDefault();
-            uploadArea.classList.remove('highlight');
-            const file = e.dataTransfer.files[0];
-            if (file && file.type.startsWith('image/')) {{
-                const input = document.getElementById('imageUpload');
+    const area = document.getElementById('uploadArea');
+    if (area) {{
+        ['dragenter', 'dragover'].forEach(ev => area.addEventListener(ev, (e) => {{
+            e.preventDefault(); area.classList.add('highlight');
+        }}));
+        ['dragleave', 'drop'].forEach(ev => area.addEventListener(ev, (e) => {{
+            e.preventDefault(); area.classList.remove('highlight');
+        }}));
+        area.addEventListener('drop', (e) => {{
+            const f = e.dataTransfer.files[0];
+            if (f?.type.startsWith('image/')) {{
+                const inp = document.getElementById('imageUpload');
                 const dt = new DataTransfer();
-                dt.items.add(file);
-                input.files = dt.files;
-                handleImageUpload({{ target: input }});
+                dt.items.add(f);
+                inp.files = dt.files;
+                handleImageUpload({{ target: inp }});
             }}
         }});
     }}
     
-    // Product Form Submit
-    const productForm = document.getElementById('productForm');
-    if (productForm) {{
-        productForm.addEventListener('submit', async (e) => {{
+    const form = document.getElementById('productForm');
+    if (form) {{
+        form.addEventListener('submit', (e) => {{
             e.preventDefault();
-            
             const name = document.getElementById('productName').value.trim();
             const price = parseFloat(document.getElementById('productPrice').value);
             const category = document.getElementById('productCategory').value;
@@ -2012,115 +2443,172 @@ document.addEventListener('DOMContentLoaded', () => {{
             const image = document.getElementById('productImage').value;
             
             if (!name || !price || !category || !description || !image) {{
-                showToast('⚠️ يرجى ملء جميع الحقول المطلوبة', 'error');
-                return;
+                showToast('⚠️ ملء الحقول', 'error'); return;
             }}
             
-            const newProduct = {{
-                id: Date.now(),
-                name,
-                price,
-                category,
-                description,
-                image,
-                badge: 'جديد'
-            }};
-            
-            products.push(newProduct);
+            products.push({{ id: Date.now(), name, price, category, description, image, badge: 'جديد' }});
             saveProducts();
             displayProducts();
             resetAdminForm();
-            showToast('✅ تمت إضافة المنتج بنجاح', 'success');
+            showToast('✅ تمت الإضافة', 'success');
         }});
     }}
     
-    // Enter key for PIN
-    const passwordInput = document.getElementById('adminPasswordInput');
-    if (passwordInput) {{
-        passwordInput.addEventListener('keypress', (e) => {{
-            if (e.key === 'Enter') verifyPin();
-        }});
-    }}
+    const pwd = document.getElementById('adminPasswordInput');
+    if (pwd) pwd.addEventListener('keypress', (e) => {{ if (e.key === 'Enter') verifyPin(); }});
 }});
 '''
     
     with open('js/admin.js', 'w', encoding='utf-8') as f:
         f.write(js)
-    print("✅ تم إنشاء: js/admin.js")
+    print("✅ js/admin.js")
 
 
 # ============================================================
-# 📱 JS: app.js
+# 📱 js/app.js - Animations & Interactions
 # ============================================================
 def create_app_js():
-    js = '''// ============================================
-// NABAAFASHION - App Initialization
-// ============================================
-
+    js = '''// NABAAFASHION - App Interactions
 document.addEventListener('DOMContentLoaded', () => {
-    // Create floating gold particles
-    const particlesContainer = document.getElementById('particles');
-    if (particlesContainer) {
+    
+    // ═══ Loader ═══
+    setTimeout(() => document.getElementById('loader')?.classList.add('hidden'), 1800);
+    
+    // ═══ Custom Cursor ═══
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    
+    if (dot && ring) {
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.left = mouseX + 'px';
+            dot.style.top = mouseY + 'px';
+        });
+        
+        const animateRing = () => {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            ring.style.left = ringX + 'px';
+            ring.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        };
+        animateRing();
+        
+        document.querySelectorAll('a, button, .tab, .product-card').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+        });
+    }
+    
+    // ═══ Particles ═══
+    const pc = document.getElementById('bgParticles');
+    if (pc) {
         for (let i = 0; i < 40; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            particle.style.animationDelay = (Math.random() * 10) + 's';
-            particle.style.opacity = Math.random() * 0.6 + 0.3;
-            particle.style.width = (Math.random() * 4 + 2) + 'px';
-            particle.style.height = particle.style.width;
-            particlesContainer.appendChild(particle);
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (Math.random() * 15 + 15) + 's';
+            p.style.animationDelay = (Math.random() * 15) + 's';
+            p.style.opacity = Math.random() * 0.5 + 0.3;
+            p.style.width = p.style.height = (Math.random() * 3 + 2) + 'px';
+            pc.appendChild(p);
         }
     }
     
-    // Navbar scroll effect
-    const nav = document.querySelector('.glass-nav');
+    // ═══ Navbar scroll ═══
+    const nav = document.getElementById('luxNav');
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            nav?.classList.add('scrolled');
-        } else {
-            nav?.classList.remove('scrolled');
-        }
+        nav?.classList.toggle('scrolled', window.scrollY > 50);
     });
     
-    // Smooth scroll for nav links
-    document.querySelectorAll('.nav-link').forEach(link => {
+    // ═══ Reveal on scroll ═══
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    
+    // ═══ Counter animation ═══
+    const counters = document.querySelectorAll('.stat-num[data-count]');
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting && !e.target.dataset.done) {
+                e.target.dataset.done = '1';
+                const target = +e.target.dataset.count;
+                let current = 0;
+                const step = target / 60;
+                const interval = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(interval);
+                    }
+                    e.target.textContent = Math.floor(current);
+                }, 16);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    counters.forEach(c => counterObserver.observe(c));
+    
+    // ═══ Smooth scroll ═══
+    document.querySelectorAll('[data-link]').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const target = link.getAttribute('href');
-            if (target && target.startsWith('#')) {
-                const section = document.querySelector(target);
-                section?.scrollIntoView({ behavior: 'smooth' });
-            }
-            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
-        });
-    });
-    
-    // Contact form
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            showToast('✅ تم إرسال رسالتك بنجاح، سنتواصل معك قريباً', 'success');
-            contactForm.reset();
-        });
-    }
-    
-    // Close modals on backdrop click
-    document.querySelectorAll('.modal, .glass-modal').forEach(modal => {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
+            if (target?.startsWith('#')) {
+                document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                link.classList.add('active');
+                closeMobileMenu();
             }
         });
     });
     
-    // ESC key to close modals
+    // ═══ Contact form ═══
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('✅ تم إرسال رسالتك، سنتواصل قريباً', 'success');
+        e.target.reset();
+    });
+    
+    // ═══ Close modals on backdrop ═══
+    document.querySelectorAll('.lux-modal').forEach(m => {
+        m.addEventListener('click', (e) => {
+            if (e.target === m) m.classList.remove('active');
+        });
+    });
+    
+    // ═══ ESC to close ═══
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            document.querySelectorAll('.modal.active, .glass-modal.active').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.lux-modal.active').forEach(m => m.classList.remove('active'));
+            closeMobileMenu();
+        }
+    });
+});
+
+function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// 3D Tilt effect on product cards
+document.addEventListener('mousemove', (e) => {
+    document.querySelectorAll('.product-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+            const rx = ((y - rect.height/2) / rect.height) * -8;
+            const ry = ((x - rect.width/2) / rect.width) * 8;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`;
         }
     });
 });
@@ -2128,91 +2616,30 @@ document.addEventListener('DOMContentLoaded', () => {
     
     with open('js/app.js', 'w', encoding='utf-8') as f:
         f.write(js)
-    print("✅ تم إنشاء: js/app.js")
+    print("✅ js/app.js")
 
 
 # ============================================================
-# 📄 .nojekyll (لتجاوز Jekyll في GitHub Pages)
-# ============================================================
-def create_nojekyll():
-    with open('.nojekyll', 'w') as f:
-        f.write('')
-    print("✅ تم إنشاء: .nojekyll")
-
-
-# ============================================================
-# 📖 README.md
-# ============================================================
-def create_readme():
-    readme = f'''# 🌟 {SITE_NAME}
-
-متجر العطور والملابس الخليجية الفاخرة - أسعار بالدرهم الإماراتي
-
-## 📞 التواصل
-- 📧 البريد: {CONTACT_EMAIL}
-- 📱 الهاتف: {CONTACT_PHONE}
-- 📍 الموقع: دبي، الإمارات العربية المتحدة
-
-## 🎨 المميزات
-- تصميم Glass Morphism ذهبي فخم
-- عرض المنتجات بالدرهم الإماراتي
-- رفع الصور عبر Cloudinary تلقائياً
-- لوحة تحكم محمية بكلمة مرور
-- سلة تسوق متكاملة
-- تصميم متجاوب لجميع الأجهزة
-
-## 🔐 لوحة التحكم
-- **رمز الدخول**: `{ADMIN_PIN}`
-- **البريد الإداري**: {ADMIN_EMAIL}
-
-## ☁️ Cloudinary
-- **Cloud Name**: {CLOUDINARY_CLOUD_NAME}
-- **API Key**: {CLOUDINARY_API_KEY}
-
-## 📦 النشر
-الموقع منشور على GitHub Pages.
-
----
-© 2026 {SITE_NAME} - جميع الحقوق محفوظة
-'''
-    
-    with open('README.md', 'w', encoding='utf-8') as f:
-        f.write(readme)
-    print("✅ تم إنشاء: README.md")
-
-
-# ============================================================
-# 🚀 الدالة الرئيسية
+# 🚀 Main
 # ============================================================
 def main():
     print("=" * 60)
-    print(f"🌟 إنشاء موقع {SITE_NAME}")
+    print(f"🌟 {SITE_NAME} v2.0 - Ultra Luxury Edition")
     print("=" * 60)
-    
-    print("\n📁 إنشاء هيكل المجلدات...")
     create_directory_structure()
-    
-    print("\n📄 إنشاء الملفات...")
     create_index_html()
-    create_glass_morphism_css()
-    create_bubbles_css()
-    create_style_css()
+    create_luxury_css()
+    create_animations_css()
     create_admin_css()
     create_products_js()
     create_admin_js()
     create_app_js()
-    create_nojekyll()
-    create_readme()
-    
     print("\n" + "=" * 60)
-    print("✅ تم إنشاء الموقع بنجاح!")
+    print("✅ اكتمل التصميم الفاخر!")
     print("=" * 60)
-    print(f"\n🌐 اسم الموقع: {SITE_NAME}")
+    print(f"🔐 رمز الأدمن: {ADMIN_PIN}")
     print(f"📧 البريد: {CONTACT_EMAIL}")
     print(f"📱 الهاتف: {CONTACT_PHONE}")
-    print(f"🔐 رمز الأدمن: {ADMIN_PIN}")
-    print(f"☁️ Cloudinary: {CLOUDINARY_CLOUD_NAME}")
-    print(f"\n🚀 الموقع جاهز للرفع على GitHub Pages")
 
 
 if __name__ == '__main__':
