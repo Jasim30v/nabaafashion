@@ -3,371 +3,396 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NABAAFASHION | عطور وملابس خليجية فاخرة</title>
-    <meta name="description" content="NABAAFASHION - متجر العطور والملابس الخليجية الفاخرة بأسعار بالدرهم الإماراتي">
+    <title>NABAAFASHION | Luxury Perfumes & Gulf Fashion</title>
+    <meta name="description" content="Luxury perfumes and Gulf clothing - AED prices">
     <meta name="theme-color" content="#D4AF37">
-    <link rel="stylesheet" href="css/glass-morphism.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/bubbles.css">
-    <link rel="stylesheet" href="css/admin.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/luxury.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-    <!-- Animated Bubbles Background -->
-    <div class="bubbles-container">
-        <div class="bubble bubble-1"></div>
-        <div class="bubble bubble-2"></div>
-        <div class="bubble bubble-3"></div>
-        <div class="bubble bubble-4"></div>
-        <div class="bubble bubble-5"></div>
-        <div class="bubble bubble-6"></div>
-        <div class="bubble bubble-7"></div>
-        <div class="bubble bubble-8"></div>
-        <div class="bubble bubble-9"></div>
-        <div class="bubble bubble-10"></div>
+
+    <!-- ═══════════ LOADING SCREEN ═══════════ -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fas fa-gem"></i>
+            </div>
+            <div class="loader-text">NABAAFASHION</div>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        </div>
     </div>
 
-    <!-- Floating Gold Particles -->
-    <div class="particles" id="particles"></div>
+    <!-- ═══════════ CUSTOM CURSOR ═══════════ -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
 
-    <!-- Glass Navigation Bar -->
-    <nav class="glass-nav">
-        <div class="nav-container">
-            <div class="logo-section">
-                <div class="logo-icon">
+    <!-- ═══════════ BACKGROUND LAYERS ═══════════ -->
+    <div class="bg-layer">
+        <div class="bg-aurora"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-particles" id="bgParticles"></div>
+    </div>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav class="lux-nav" id="luxNav">
+        <div class="nav-inner">
+            <a href="#home" class="brand">
+                <div class="brand-mark">
                     <i class="fas fa-gem"></i>
                 </div>
-                <span class="logo-text">NABAAFASHION</span>
-            </div>
-            <div class="nav-links">
-                <a href="#home" class="nav-link active">الرئيسية</a>
-                <a href="#products" class="nav-link">المنتجات</a>
-                <a href="#about" class="nav-link">من نحن</a>
-                <a href="#contact" class="nav-link">اتصل بنا</a>
-                <div class="cart-icon-wrapper" onclick="toggleCart()">
-                    <div class="cart-icon">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span class="cart-badge" id="cartCount">0</span>
-                    </div>
+                <div class="brand-text">
+                    <span class="brand-main">NABAAFASHION</span>
+                    <span class="brand-sub">LUXURY HOUSE</span>
                 </div>
+            </a>
+            <div class="nav-menu">
+                <a href="#home" class="nav-item active" data-link>الرئيسية</a>
+                <a href="#collection" class="nav-item" data-link>المجموعة</a>
+                <a href="#story" class="nav-item" data-link>قصتنا</a>
+                <a href="#contact" class="nav-item" data-link>تواصل</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn search-trigger" onclick="openSearch()" aria-label="بحث">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn cart-trigger" onclick="toggleCart()" aria-label="السلة">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMobileMenu()">الرئيسية</a>
+        <a href="#collection" onclick="closeMobileMenu()">المجموعة</a>
+        <a href="#story" onclick="closeMobileMenu()">قصتنا</a>
+        <a href="#contact" onclick="closeMobileMenu()">تواصل</a>
+    </div>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section id="home" class="hero">
+        <div class="hero-bg-glow"></div>
         <div class="hero-content">
-            <div class="glass-card hero-card">
-                <span class="premium-badge">✨ مجموعة حصرية 2026</span>
-                <h1 class="hero-title">
-                    عطور وملابس<br>
-                    <span class="gold-text">خليجية فاخرة</span>
-                </h1>
-                <p class="hero-description">
-                    اكتشف تشكيلتنا المميزة من العطور الفاخرة والملابس الخليجية الأصيلة بأسعار بالدرهم الإماراتي
-                </p>
-                <div class="hero-actions">
-                    <button class="glass-btn primary-btn" onclick="scrollToSection('products')">
-                        <i class="fas fa-shopping-bag"></i>
-                        تسوق الآن
-                    </button>
-                    <button class="glass-btn secondary-btn" onclick="scrollToSection('about')">
-                        <i class="fas fa-info-circle"></i>
-                        اكتشف المزيد
-                    </button>
+            <div class="hero-badge reveal">
+                <span class="badge-line"></span>
+                <span>المجموعة الحصرية 2026</span>
+                <span class="badge-line"></span>
+            </div>
+            <h1 class="hero-title reveal">
+                <span class="title-line">فن العطور</span>
+                <span class="title-line gold-shine">& الأناقة الخليجية</span>
+            </h1>
+            <p class="hero-subtitle reveal">
+                حيث تلتقي الحرفية الفاخرة بالتراث العربي الأصيل —<br>
+                مجموعة مختارة من أرقى العطور والملابس الخليجية
+            </p>
+            <div class="hero-cta reveal">
+                <a href="#collection" class="btn-lux btn-primary" data-link>
+                    <span>اكتشف المجموعة</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <a href="#story" class="btn-lux btn-ghost" data-link>
+                    <span>قصتنا</span>
+                </a>
+            </div>
+            <div class="hero-stats reveal">
+                <div class="stat">
+                    <span class="stat-num" data-count="1000">0</span>
+                    <span class="stat-lbl">+ عميل</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-count="500">0</span>
+                    <span class="stat-lbl">+ منتج</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-count="7">0</span>
+                    <span class="stat-lbl">إمارات</span>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features-section">
-        <div class="features-grid">
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-rocket"></i></div>
-                <h3>توصيل سريع</h3>
-                <p>توصيل خلال 24 ساعة داخل الإمارات</p>
-            </div>
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-shield-check"></i></div>
-                <h3>منتجات أصلية</h3>
-                <p>ضمان الجودة والأصالة 100%</p>
-            </div>
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-gift"></i></div>
-                <h3>تغليف فاخر</h3>
-                <p>تغليف هدايا خليجي مميز وأنيق</p>
-            </div>
-            <div class="glass-card feature-card">
-                <div class="feature-icon"><i class="fas fa-headset"></i></div>
-                <h3>دعم متواصل</h3>
-                <p>خدمة عملاء على مدار الساعة</p>
-            </div>
+        <div class="scroll-indicator">
+            <span>مرر للأسفل</span>
+            <div class="scroll-line"></div>
         </div>
     </section>
 
-    <!-- Products Section -->
-    <section id="products" class="products-section">
-        <div class="section-header">
-            <span class="section-badge">منتجاتنا</span>
-            <h2 class="section-title">مجموعتنا <span class="gold-text">الفاخرة</span></h2>
-            <p class="section-description">اكتشف تشكيلتنا من أفخم العطور والملابس الخليجية</p>
+    <!-- ═══════════ MARQUEE ═══════════ -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>✦ عود كمبودي فاخر</span>
+            <span>✦ مسك أبيض نقي</span>
+            <span>✦ بشوت ملكية</span>
+            <span>✦ عبّايات مطرزة يدوياً</span>
+            <span>✦ ورد طائفي</span>
+            <span>✦ كندورة إماراتية</span>
+            <span>✦ عنبر أصيل</span>
+            <span>✦ عود كمبودي فاخر</span>
+            <span>✦ مسك أبيض نقي</span>
+            <span>✦ بشوت ملكية</span>
+            <span>✦ عبّايات مطرزة يدوياً</span>
+            <span>✦ ورد طائفي</span>
+        </div>
+    </div>
+
+    <!-- ═══════════ COLLECTION ═══════════ -->
+    <section id="collection" class="collection">
+        <div class="section-head reveal">
+            <span class="eyebrow">المجموعة</span>
+            <h2 class="section-title">قطع <em class="gold-shine">مختارة بعناية</em></h2>
+            <p class="section-desc">كل قطعة تحكي قصة فخامة وذوق رفيع</p>
         </div>
 
-        <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterProducts('all', event)">
-                <i class="fas fa-th-large"></i> الكل
-            </button>
-            <button class="filter-btn" onclick="filterProducts('oud', event)">
-                <i class="fas fa-tree"></i> عود
-            </button>
-            <button class="filter-btn" onclick="filterProducts('musk', event)">
-                <i class="fas fa-feather"></i> مسك
-            </button>
-            <button class="filter-btn" onclick="filterProducts('floral', event)">
-                <i class="fas fa-leaf"></i> زهري
-            </button>
-            <button class="filter-btn" onclick="filterProducts('oriental', event)">
-                <i class="fas fa-moon"></i> شرقي
-            </button>
-            <button class="filter-btn" onclick="filterProducts('clothing', event)">
-                <i class="fas fa-tshirt"></i> ملابس
-            </button>
+        <div class="filter-tabs reveal">
+            <button class="tab active" data-filter="all">الكل</button>
+            <button class="tab" data-filter="oud">عود</button>
+            <button class="tab" data-filter="musk">مسك</button>
+            <button class="tab" data-filter="floral">زهري</button>
+            <button class="tab" data-filter="oriental">شرقي</button>
+            <button class="tab" data-filter="clothing">ملابس</button>
         </div>
 
-        <div class="products-grid" id="productsGrid"></div>
+        <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="about-content">
-            <div class="about-text">
-                <span class="section-badge">من نحن</span>
-                <h2>قصة <span class="gold-text">نبع الأناقة</span></h2>
-                <p>NABAAFASHION هو متجرك الخليجي الأول للعطور والملابس الفاخرة. نقدم أرقى العطور المستوحاة من التراث العربي الأصيل، مع تشكيلة مميزة من الملابس الخليجية الأصيلة (الكندورة، الدشداشة، العبايات، والبشوت)، نمزج بين العراقة والحداثة لنقدم لكم تجربة فريدة.</p>
-                <div class="stats-grid">
-                    <div class="glass-card stat-card">
-                        <span class="stat-number">+1000</span>
-                        <span class="stat-label">عميل سعيد</span>
-                    </div>
-                    <div class="glass-card stat-card">
-                        <span class="stat-number">+500</span>
-                        <span class="stat-label">منتج حصري</span>
-                    </div>
-                    <div class="glass-card stat-card">
-                        <span class="stat-number">7</span>
-                        <span class="stat-label">إمارات</span>
-                    </div>
-                </div>
-            </div>
-            <div class="about-image">
-                <div class="glass-card image-frame">
-                    <div class="frame-content">
+    <!-- ═══════════ STORY ═══════════ -->
+    <section id="story" class="story">
+        <div class="story-grid">
+            <div class="story-visual reveal">
+                <div class="story-frame">
+                    <div class="story-ornament">
                         <i class="fas fa-gem"></i>
-                        <span>NABAAFASHION</span>
+                    </div>
+                    <div class="story-label">
+                        <span>EST.</span>
+                        <span class="story-year">2026</span>
+                        <span>DUBAI</span>
+                    </div>
+                </div>
+            </div>
+            <div class="story-text reveal">
+                <span class="eyebrow">قصتنا</span>
+                <h2 class="section-title">حرفة <em class="gold-shine">تتوارثها الأجيال</em></h2>
+                <p class="story-p">
+                    في قلب دبي، حيث تلتقي التجارة العالمية بالتراث العربي، وُلدت <strong>NABAAFASHION</strong> — 
+                    بيت فخامة يحتفي بالحرفية والذوق الرفيع.
+                </p>
+                <p class="story-p">
+                    نختار كل عطر من أرقى المزارع، وكل قطعة قماش من أنامل الحرفيين المهرة، 
+                    لنقدم لك تجربة ترتقي بكل تفصيل إلى مستوى الفن.
+                </p>
+                <div class="story-features">
+                    <div class="feature">
+                        <i class="fas fa-award"></i>
+                        <span>جودة مضمونة 100%</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck-fast"></i>
+                        <span>توصيل خلال 24 ساعة</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-gift"></i>
+                        <span>تغليف فاخر مجاني</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <span>خدمة عملاء VIP</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="section-header">
-            <span class="section-badge">اتصل بنا</span>
-            <h2 class="section-title">تواصل <span class="gold-text">معنا</span></h2>
+    <!-- ═══════════ CONTACT ═══════════ -->
+    <section id="contact" class="contact">
+        <div class="section-head reveal">
+            <span class="eyebrow">تواصل</span>
+            <h2 class="section-title">نحن هنا <em class="gold-shine">لخدمتك</em></h2>
         </div>
-        <form class="glass-card contact-form" id="contactForm">
-            <div class="form-row">
-                <div class="input-group">
-                    <i class="fas fa-user"></i>
+        <div class="contact-wrap reveal">
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <span class="info-label">البريد الإلكتروني</span>
+                        <a href="mailto:nabaafasion98@gmail.com" class="info-value">nabaafasion98@gmail.com</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <span class="info-label">الهاتف</span>
+                        <a href="tel:+9710509307702" class="info-value" dir="ltr">+9710509307702</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <span class="info-label">الموقع</span>
+                        <span class="info-value">دبي، الإمارات العربية المتحدة</span>
+                    </div>
+                </div>
+                <div class="social-row">
+                    <a href="https://wa.me/9710509307702" target="_blank" class="social-btn">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="field">
                     <input type="text" placeholder="الاسم الكامل" required>
                 </div>
-                <div class="input-group">
-                    <i class="fas fa-envelope"></i>
+                <div class="field">
                     <input type="email" placeholder="البريد الإلكتروني" required>
                 </div>
-            </div>
-            <div class="input-group">
-                <i class="fas fa-comment"></i>
-                <textarea placeholder="رسالتك..." rows="5" required></textarea>
-            </div>
-            <button type="submit" class="glass-btn primary-btn">
-                <i class="fas fa-paper-plane"></i>
-                إرسال الرسالة
-            </button>
-        </form>
+                <div class="field">
+                    <textarea placeholder="رسالتك..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-lux btn-primary full">
+                    <span>أرسل الرسالة</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
     </section>
 
-    <!-- Admin Lock Button -->
-    <button class="admin-trigger" onclick="showAdminLock()" title="لوحة التحكم">
-        <i class="fas fa-lock"></i>
-    </button>
-
-    <!-- Admin Lock Modal -->
-    <div id="adminLockModal" class="glass-modal">
-        <div class="glass-card lock-card">
-            <div class="lock-header">
-                <div class="lock-icon"><i class="fas fa-shield-halved"></i></div>
-                <h2>لوحة التحكم</h2>
-                <p>أدخل رمز الدخول للمتابعة</p>
-            </div>
-            <div class="pin-input-container">
-                <div class="input-glass">
-                    <i class="fas fa-key"></i>
-                    <input type="password" id="adminPasswordInput" placeholder="رمز الدخول (nabaafashion)" 
-                           style="text-align:center;font-size:1.1rem;">
-                </div>
-                <div id="pinError" class="pin-error"></div>
-            </div>
-            <div class="lock-actions">
-                <button class="glass-btn secondary-btn" onclick="closeAdminLock()">
-                    <i class="fas fa-times"></i> إلغاء
-                </button>
-                <button class="glass-btn primary-btn" onclick="verifyPin()">
-                    <i class="fas fa-arrow-right"></i> دخول
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Admin Panel -->
-    <div id="adminPanel" class="admin-panel glass-panel">
-        <div class="panel-header">
-            <div class="panel-title">
-                <i class="fas fa-gem"></i>
-                <h2>إدارة المنتجات</h2>
-            </div>
-            <button class="close-panel" onclick="closeAdminPanel()">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        
-        <form id="productForm" class="admin-form">
-            <div class="form-section">
-                <h3><i class="fas fa-image"></i> صورة المنتج</h3>
-                <div class="upload-glass" id="uploadArea">
-                    <input type="file" id="imageUpload" accept="image/*" hidden onchange="handleImageUpload(event)">
-                    <div class="upload-content">
-                        <i class="fas fa-cloud-upload-alt upload-main-icon"></i>
-                        <p>اسحب وأفلت الصورة هنا</p>
-                        <span class="upload-divider">أو</span>
-                        <button type="button" class="glass-btn secondary-btn" onclick="document.getElementById('imageUpload').click()">
-                            <i class="fas fa-folder-open"></i> اختر صورة
-                        </button>
-                        <p class="upload-hint">سيتم الرفع إلى Cloudinary تلقائياً</p>
-                    </div>
-                </div>
-                <div id="uploadProgress" class="upload-progress"></div>
-                <div id="imagePreview" class="image-preview-glass"></div>
-                <input type="hidden" id="productImage" required>
-            </div>
-
-            <div class="form-section">
-                <h3><i class="fas fa-info-circle"></i> تفاصيل المنتج</h3>
-                <div class="input-glass">
-                    <i class="fas fa-tag"></i>
-                    <input type="text" id="productName" placeholder="اسم المنتج" required>
-                </div>
-                <div class="input-glass">
-                    <i class="fas fa-money-bill-wave"></i>
-                    <input type="number" id="productPrice" placeholder="السعر (درهم إماراتي)" required>
-                </div>
-                <div class="input-glass">
-                    <i class="fas fa-layer-group"></i>
-                    <select id="productCategory" required>
-                        <option value="">اختر التصنيف...</option>
-                        <option value="oud">🪵 عود</option>
-                        <option value="musk">🤍 مسك</option>
-                        <option value="floral">🌸 زهري</option>
-                        <option value="oriental">🌙 شرقي</option>
-                        <option value="clothing">👕 ملابس خليجية</option>
-                    </select>
-                </div>
-                <div class="input-glass">
-                    <i class="fas fa-align-left"></i>
-                    <textarea id="productDescription" placeholder="وصف المنتج..." rows="4" required></textarea>
-                </div>
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="glass-btn primary-btn">
-                    <i class="fas fa-plus-circle"></i> إضافة المنتج
-                </button>
-                <button type="button" class="glass-btn secondary-btn" onclick="resetAdminForm()">
-                    <i class="fas fa-redo"></i> مسح النموذج
-                </button>
-            </div>
-        </form>
-    </div>
-
-    <!-- Shopping Cart Modal -->
-    <div id="cartModal" class="glass-modal">
-        <div class="glass-card cart-card">
-            <div class="cart-header">
-                <h2><i class="fas fa-shopping-bag"></i> سلة التسوق</h2>
-                <button class="close-cart" onclick="toggleCart()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div id="cartItems" class="cart-items">
-                <div class="empty-cart-state">
-                    <i class="fas fa-shopping-bag"></i>
-                    <p>سلة التسوق فارغة</p>
-                    <span>ابدأ التسوق وأضف منتجاتك المفضلة</span>
-                </div>
-            </div>
-            <div class="cart-footer">
-                <div class="cart-total">
-                    <span>المجموع:</span>
-                    <span id="cartTotal" class="total-price">0 درهم</span>
-                </div>
-                <button class="glass-btn primary-btn full-width" onclick="checkout()">
-                    <i class="fas fa-credit-card"></i> إتمام الشراء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="glass-footer">
-        <div class="footer-content">
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="lux-footer">
+        <div class="footer-inner">
             <div class="footer-brand">
-                <i class="fas fa-gem"></i>
+                <div class="brand-mark lg"><i class="fas fa-gem"></i></div>
                 <h3>NABAAFASHION</h3>
-                <p>عطور وملابس خليجية فاخرة</p>
+                <p>Luxury Perfumes & Gulf Fashion</p>
             </div>
             <div class="footer-links">
-                <h4>روابط سريعة</h4>
-                <a href="#home">الرئيسية</a>
-                <a href="#products">المنتجات</a>
-                <a href="#about">من نحن</a>
-                <a href="#contact">اتصل بنا</a>
+                <h4>الموقع</h4>
+                <a href="#home" data-link>الرئيسية</a>
+                <a href="#collection" data-link>المجموعة</a>
+                <a href="#story" data-link>قصتنا</a>
+                <a href="#contact" data-link>تواصل</a>
+            </div>
+            <div class="footer-links">
+                <h4>سياسات</h4>
+                <a href="#">الشحن والتوصيل</a>
+                <a href="#">الإرجاع والاستبدال</a>
+                <a href="#">الخصوصية</a>
+                <a href="#">الشروط</a>
             </div>
             <div class="footer-contact">
-                <h4>تواصل معنا</h4>
-                <p><i class="fas fa-envelope"></i> nabaafasion98@gmail.com</p>
-                <p><i class="fas fa-phone"></i> +9710509307702</p>
-                <p><i class="fas fa-map-marker-alt"></i> دبي، الإمارات العربية المتحدة</p>
-                <div class="social-icons">
-                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                    <a href="https://wa.me/9710509307702" class="social-icon" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
-                </div>
+                <h4>تواصل</h4>
+                <a href="mailto:nabaafasion98@gmail.com">nabaafasion98@gmail.com</a>
+                <a href="tel:+9710509307702" dir="ltr">+9710509307702</a>
+                <p>دبي، الإمارات</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 NABAAFASHION - جميع الحقوق محفوظة | الأسعار بالدرهم الإماراتي (AED)</p>
+            <span>© 2026 NABAAFASHION. جميع الحقوق محفوظة.</span>
+            <span>صُنع بـ <i class="fas fa-heart gold"></i> في دبي</span>
         </div>
     </footer>
 
-    <!-- Toast Notifications -->
+    <!-- ═══════════ ADMIN ═══════════ -->
+    <button class="admin-trigger" onclick="showAdminLock()" aria-label="لوحة التحكم">
+        <i class="fas fa-lock"></i>
+    </button>
+
+    <div id="adminLockModal" class="lux-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeAdminLock()"><i class="fas fa-times"></i></button>
+            <div class="modal-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>لوحة التحكم</h3>
+            <p>أدخل رمز الدخول</p>
+            <input type="password" id="adminPasswordInput" class="lux-input" placeholder="رمز الدخول">
+            <div id="pinError" class="error-msg"></div>
+            <button class="btn-lux btn-primary full" onclick="verifyPin()">دخول</button>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+        <div class="panel-head">
+            <h2><i class="fas fa-gem"></i> إدارة المنتجات</h2>
+            <button class="close-panel" onclick="closeAdminPanel()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="productForm" class="panel-body">
+            <div class="panel-section">
+                <h3>صورة المنتج</h3>
+                <div class="upload-glass" id="uploadArea">
+                    <input type="file" id="imageUpload" accept="image/*" hidden onchange="handleImageUpload(event)">
+                    <i class="fas fa-cloud-arrow-up upload-icon"></i>
+                    <p>اسحب الصورة هنا أو اضغط</p>
+                    <button type="button" class="btn-lux btn-ghost sm" onclick="document.getElementById('imageUpload').click()">
+                        اختر صورة
+                    </button>
+                </div>
+                <div id="uploadProgress" class="upload-progress"></div>
+                <div id="imagePreview" class="img-preview"></div>
+                <input type="hidden" id="productImage" required>
+            </div>
+            <div class="panel-section">
+                <h3>التفاصيل</h3>
+                <input type="text" id="productName" class="lux-input" placeholder="اسم المنتج" required>
+                <input type="number" id="productPrice" class="lux-input" placeholder="السعر (درهم)" required>
+                <select id="productCategory" class="lux-input" required>
+                    <option value="">اختر التصنيف</option>
+                    <option value="oud">عود</option>
+                    <option value="musk">مسك</option>
+                    <option value="floral">زهري</option>
+                    <option value="oriental">شرقي</option>
+                    <option value="clothing">ملابس</option>
+                </select>
+                <textarea id="productDescription" class="lux-input" rows="4" placeholder="الوصف" required></textarea>
+            </div>
+            <div class="panel-actions">
+                <button type="submit" class="btn-lux btn-primary"><i class="fas fa-plus"></i> إضافة</button>
+                <button type="button" class="btn-lux btn-ghost" onclick="resetAdminForm()">مسح</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ═══════════ CART ═══════════ -->
+    <div id="cartModal" class="lux-modal">
+        <div class="modal-card cart-modal-card">
+            <button class="modal-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-shopping-bag"></i> سلة التسوق</h3>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total-row">
+                <span>المجموع:</span>
+                <span id="cartTotal" class="gold-shine">0 درهم</span>
+            </div>
+            <button class="btn-lux btn-primary full" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> إتمام الشراء
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════ SEARCH ═══════════ -->
+    <div id="searchModal" class="lux-modal">
+        <div class="modal-card search-modal-card">
+            <button class="modal-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+            <h3>البحث</h3>
+            <input type="text" id="searchInput" class="lux-input" placeholder="ابحث عن منتج..." oninput="performSearch(this.value)">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════ TOAST ═══════════ -->
     <div id="toastContainer" class="toast-container"></div>
 
     <script>
-        // تمرير إعدادات Cloudinary إلى JavaScript
         window.NABAA_CONFIG = {
             cloudName: "dnmpmysk6",
             apiKey: "gjm22x_m",

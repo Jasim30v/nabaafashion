@@ -1,133 +1,46 @@
-// ============================================
-// NABAAFASHION - Products Database & Logic
-// ============================================
-
+// NABAAFASHION - Products
 const productsDB = [
-    {
-        id: 1,
-        name: "عطر رويال عود",
-        price: 350,
-        category: "oud",
-        description: "عطر فاخر يجمع بين خشب العود الطبيعي والمسك الأبيض مع لمسات من الورد الطائفي",
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=700&fit=crop",
-        badge: "الأكثر مبيعاً"
-    },
-    {
-        id: 2,
-        name: "عطر ديوان المسك",
-        price: 280,
-        category: "musk",
-        description: "مزيج ساحر من المسك الأبيض والعنبر مع نغمات الفانيليا والزعفران",
-        image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=700&fit=crop",
-        badge: "جديد"
-    },
-    {
-        id: 3,
-        name: "عطر أميري",
-        price: 450,
-        category: "oud",
-        description: "تركيبة ملكية من العود الكمبودي والورد البلغاري مع خشب الصندل",
-        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=700&fit=crop",
-        badge: "حصري"
-    },
-    {
-        id: 4,
-        name: "عطر ليالي الشرق",
-        price: 220,
-        category: "oriental",
-        description: "عطر شرقي أصيل يمزج بين الياسمين والعنبر مع قاعدة من الباتشولي",
-        image: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=700&fit=crop",
-        badge: ""
-    },
-    {
-        id: 5,
-        name: "عطر زهور الربيع",
-        price: 195,
-        category: "floral",
-        description: "باقة من أزهار الربيع مع لمسات من الفواكه المنعشة والمسك الأبيض",
-        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=700&fit=crop",
-        badge: ""
-    },
-    {
-        id: 6,
-        name: "عطر المسك الأبيض",
-        price: 320,
-        category: "musk",
-        description: "مسك أبيض نقي مع لمسات من العنبر والورد الجوري",
-        image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&h=700&fit=crop",
-        badge: "مميز"
-    },
-    {
-        id: 7,
-        name: "كندورة رجالية فاخرة",
-        price: 550,
-        category: "clothing",
-        description: "كندورة إماراتية بيضاء من القطن الفاخر بتصميم عصري وخياطة يدوية",
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=700&fit=crop",
-        badge: "خليجي"
-    },
-    {
-        id: 8,
-        name: "بشت ملكي",
-        price: 1200,
-        category: "clothing",
-        description: "بشت خليجي فاخر بتطريز ذهبي من الحرير الطبيعي - مناسب للمناسبات",
-        image: "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&h=700&fit=crop",
-        badge: "فاخر"
-    },
-    {
-        id: 9,
-        name: "عباية خليجية مطرزة",
-        price: 380,
-        category: "clothing",
-        description: "عباية سوداء أنيقة بتطريز يدوي دقيق من الخيوط الذهبية والفضية",
-        image: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&h=700&fit=crop",
-        badge: ""
-    },
-    {
-        id: 10,
-        name: "غترة وعقال فاخر",
-        price: 180,
-        category: "clothing",
-        description: "طقم غترة وعقال إماراتي أصلي من أجود أنواع القماش",
-        image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&h=700&fit=crop",
-        badge: "جديد"
-    }
+    {id:1, name:"عطر رويال عود", price:350, category:"oud", description:"عود كمبودي فاخر مع مسك أبيض ولمسات ورد طائفي", image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=700&fit=crop", badge:"الأكثر مبيعاً"},
+    {id:2, name:"ديوان المسك", price:280, category:"musk", description:"مسك أبيض نقي مع عنبر وفانيليا وزعفران", image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=700&fit=crop", badge:"جديد"},
+    {id:3, name:"عطر أميري", price:450, category:"oud", description:"عود كمبودي وورد بلغاري وخشب صندل ملكي", image:"https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=700&fit=crop", badge:"حصري"},
+    {id:4, name:"ليالي الشرق", price:220, category:"oriental", description:"ياسمين وعنبر مع قاعدة باتشولي شرقية", image:"https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=700&fit=crop", badge:""},
+    {id:5, name:"زهور الربيع", price:195, category:"floral", description:"أزهار ربيعية مع فواكه منعشة ومسك أبيض", image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=700&fit=crop", badge:""},
+    {id:6, name:"المسك الأبيض", price:320, category:"musk", description:"مسك أبيض نقي مع عنبر وورد جوري", image:"https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&h=700&fit=crop", badge:"مميز"},
+    {id:7, name:"كندورة رجالية", price:550, category:"clothing", description:"كندورة إماراتية من قطن فاخر بخياطة يدوية", image:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=700&fit=crop", badge:"خليجي"},
+    {id:8, name:"بشت ملكي", price:1200, category:"clothing", description:"بشت خليجي فاخر بتطريز ذهبي من الحرير الطبيعي", image:"https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&h=700&fit=crop", badge:"فاخر"},
+    {id:9, name:"عباية مطرزة", price:380, category:"clothing", description:"عباية سوداء أنيقة بتطريز يدوي بخيوط ذهبية", image:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&h=700&fit=crop", badge:""},
+    {id:10, name:"غترة وعقال", price:180, category:"clothing", description:"طقم غترة وعقال إماراتي أصلي فاخر", image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&h=700&fit=crop", badge:"جديد"}
 ];
 
 let products = JSON.parse(localStorage.getItem('nabaafashionProducts')) || productsDB;
 let cart = JSON.parse(localStorage.getItem('nabaafashionCart')) || [];
 
-function saveProducts() {
-    localStorage.setItem('nabaafashionProducts', JSON.stringify(products));
-}
+function saveProducts() { localStorage.setItem('nabaafashionProducts', JSON.stringify(products)); }
+function saveCart() { localStorage.setItem('nabaafashionCart', JSON.stringify(cart)); }
 
-function saveCart() {
-    localStorage.setItem('nabaafashionCart', JSON.stringify(cart));
-}
+const CATEGORY_NAMES = { oud:'عود', musk:'مسك', floral:'زهري', oriental:'شرقي', clothing:'ملابس' };
 
-function displayProducts(filterCategory = 'all') {
-    const grid = document.getElementById('productsGrid');
+function displayProducts(filter = 'all') {
+    const grid = document.getElementById('productGrid');
     if (!grid) return;
     
-    const filtered = filterCategory === 'all' 
-        ? products 
-        : products.filter(p => p.category === filterCategory);
+    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
     
-    grid.innerHTML = filtered.map(product => `
-        <div class="glass-card product-card">
-            ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
-            <div class="product-image-wrapper">
-                <img src="${product.image}" alt="${product.name}" class="product-image" 
-                     onerror="this.src='https://via.placeholder.com/600x700/1a1a1a/D4AF37?text=NABAAFASHION'">
+    grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+            <div class="product-img-wrap">
+                <img src="${p.image}" alt="${p.name}" class="product-img" loading="lazy"
+                     onerror="this.src='https://via.placeholder.com/600x700/1a1a1a/D4AF37?text=NABAA'">
             </div>
             <div class="product-info">
-                <h3 class="product-name">${product.name}</h3>
-                <p class="product-description">${product.description}</p>
-                <div class="product-price">${product.price} درهم</div>
-                <div class="product-actions">
-                    <button class="glass-btn primary-btn" onclick="addToCart(${product.id})">
-                        <i class="fas fa-shopping-cart"></i> إضافة للسلة
+                <div class="product-cat">${CATEGORY_NAMES[p.category] || p.category}</div>
+                <h3 class="product-name">${p.name}</h3>
+                <p class="product-desc">${p.description}</p>
+                <div class="product-foot">
+                    <div class="product-price">${p.price} <small>درهم</small></div>
+                    <button class="add-btn" onclick="addToCart(${p.id})" aria-label="إضافة">
+                        <i class="fas fa-plus"></i>
                     </button>
                 </div>
             </div>
@@ -135,112 +48,111 @@ function displayProducts(filterCategory = 'all') {
     `).join('');
 }
 
-function filterProducts(category, event) {
-    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-    if (event && event.target) {
-        const btn = event.target.closest('.filter-btn');
-        if (btn) btn.classList.add('active');
-    }
-    displayProducts(category);
-}
-
-function addToCart(productId) {
-    const product = products.find(p => p.id === productId);
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
     if (product) {
-        cart.push({...product});
+        cart.push({...product, cartId: Date.now()});
         saveCart();
         updateCartCount();
-        showToast('✅ تمت إضافة المنتج إلى السلة', 'success');
+        showToast('✅ تمت إضافة المنتج للسلة', 'success');
     }
 }
 
 function updateCartCount() {
-    const count = document.getElementById('cartCount');
-    if (count) count.textContent = cart.length;
+    const c = document.getElementById('cartCount');
+    if (c) c.textContent = cart.length;
 }
 
 function toggleCart() {
-    const modal = document.getElementById('cartModal');
-    modal.classList.toggle('active');
-    if (modal.classList.contains('active')) displayCartItems();
+    const m = document.getElementById('cartModal');
+    m.classList.toggle('active');
+    if (m.classList.contains('active')) displayCart();
 }
 
-function displayCartItems() {
-    const container = document.getElementById('cartItems');
-    const total = document.getElementById('cartTotal');
-    if (!container || !total) return;
+function displayCart() {
+    const c = document.getElementById('cartItems');
+    const t = document.getElementById('cartTotal');
+    if (!c || !t) return;
     
     if (cart.length === 0) {
-        container.innerHTML = `
-            <div class="empty-cart-state">
-                <i class="fas fa-shopping-bag"></i>
-                <p>سلة التسوق فارغة</p>
-                <span>ابدأ التسوق وأضف منتجاتك المفضلة</span>
-            </div>
-        `;
-        total.textContent = '0 درهم';
+        c.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-bag"></i><p>سلة التسوق فارغة</p></div>`;
+        t.textContent = '0 درهم';
         return;
     }
     
-    container.innerHTML = cart.map((item, index) => `
-        <div style="display:flex;gap:1rem;padding:1rem;border-bottom:1px solid rgba(212,175,55,0.15);align-items:center;">
-            <img src="${item.image}" alt="${item.name}" style="width:70px;height:70px;object-fit:cover;border-radius:12px;border:1px solid rgba(212,175,55,0.3);">
-            <div style="flex:1;">
-                <h4 style="color:var(--gold);margin-bottom:0.3rem;">${item.name}</h4>
-                <p style="font-weight:700;color:var(--text-primary);">${item.price} درهم</p>
+    c.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <p>${item.price} درهم</p>
             </div>
-            <button onclick="removeFromCart(${index})" style="background:rgba(244,67,54,0.1);border:1px solid rgba(244,67,54,0.3);color:#f44336;width:35px;height:35px;border-radius:50%;cursor:pointer;">
+            <button class="cart-item-remove" onclick="removeFromCart(${i})">
                 <i class="fas fa-trash"></i>
             </button>
         </div>
     `).join('');
     
-    const sum = cart.reduce((acc, item) => acc + item.price, 0);
-    total.textContent = `${sum.toLocaleString()} درهم`;
+    const sum = cart.reduce((a, b) => a + b.price, 0);
+    t.textContent = `${sum.toLocaleString()} درهم`;
 }
 
-function removeFromCart(index) {
-    cart.splice(index, 1);
+function removeFromCart(i) {
+    cart.splice(i, 1);
     saveCart();
     updateCartCount();
-    displayCartItems();
-    showToast('🗑️ تم حذف المنتج من السلة', 'success');
+    displayCart();
+    showToast('🗑️ تم حذف المنتج', 'success');
 }
 
 function checkout() {
-    if (cart.length === 0) {
-        showToast('⚠️ سلة التسوق فارغة', 'error');
-        return;
-    }
-    
-    const total = cart.reduce((acc, item) => acc + item.price, 0);
-    showToast(`✅ تم إرسال طلبك بنجاح! المجموع: ${total.toLocaleString()} درهم`, 'success');
+    if (cart.length === 0) { showToast('⚠️ السلة فارغة', 'error'); return; }
+    const total = cart.reduce((a, b) => a + b.price, 0);
+    showToast(`✅ تم إرسال طلبك! المجموع: ${total.toLocaleString()} درهم`, 'success');
     cart = [];
     saveCart();
     updateCartCount();
     toggleCart();
 }
 
-function showToast(message, type = 'success') {
-    const container = document.getElementById('toastContainer');
-    if (!container) return;
-    
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.textContent = message;
-    container.appendChild(toast);
-    
-    setTimeout(() => {
-        toast.style.animation = 'slideInRight 0.3s ease reverse';
-        setTimeout(() => toast.remove(), 300);
-    }, 3000);
+function showToast(msg, type = 'success') {
+    const c = document.getElementById('toastContainer');
+    if (!c) return;
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.textContent = msg;
+    c.appendChild(t);
+    setTimeout(() => { t.style.animation = 'toastIn 0.4s reverse'; setTimeout(() => t.remove(), 400); }, 3000);
 }
 
-function scrollToSection(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-}
-
+// Filter tabs
 document.addEventListener('DOMContentLoaded', () => {
     displayProducts();
     updateCartCount();
+    
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            displayProducts(tab.dataset.filter);
+        });
+    });
 });
+
+// Search
+function openSearch() {
+    document.getElementById('searchModal').classList.add('active');
+    setTimeout(() => document.getElementById('searchInput')?.focus(), 100);
+}
+function closeSearch() { document.getElementById('searchModal').classList.remove('active'); }
+function performSearch(q) {
+    const r = document.getElementById('searchResults');
+    if (!q.trim()) { r.innerHTML = ''; return; }
+    const results = products.filter(p => p.name.includes(q) || p.description.includes(q));
+    r.innerHTML = results.length ? results.map(p => `
+        <div class="search-result-item" onclick="addToCart(${p.id}); closeSearch();">
+            <img src="${p.image}" alt="${p.name}">
+            <div><h4>${p.name}</h4><p>${p.price} درهم</p></div>
+        </div>
+    `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:2rem;">لا نتائج</p>';
+}
